@@ -1,0 +1,5 @@
+# Supabase project config (only the parts this repo manages by hand).
+# verify-turnstile: JWT verification ON — only signed-in RAAH users
+# can ask the server to check a Turnstile token.
+[functions.verify-turnstile]
+verify_jwt = true
