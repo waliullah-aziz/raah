@@ -1,0 +1,3215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted fonts (PERF-1, night loop 2026-11-04) — no Google Fonts
+   dependency, so a first visit needs no third-party round trip on a
+   slow connection. Both faces are VARIABLE fonts served by Google as
+   one file per unicode subset, so one file covers every weight the
+   app uses: Sora 600/700/800, Vazirmatn 400–800. font-display: swap
+   keeps text visible while a file loads. Files live in public/fonts/
+   (stable URLs, preloaded from index.html); the PWA precache
+   (vite.config workbox.globPatterns) versions them by revision. */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Estedad';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/estedad-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  :root {
+    /* ——— Motion tokens (Motion & Experience charter) ———
+       ONE timing language for the whole app. Every animation/transition
+       in the CSS layer reads from these; TSX uses the matching Tailwind
+       classes (duration-press/fast/hover/base/complex, ease-standard/
+       spring/out) generated from the same vars in tailwind.config.
+       Change a value here and the whole app's feel moves together. */
+    --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);  /* default curve — hovers, fades, page entry */
+    --ease-spring: cubic-bezier(0.32, 0.72, 0.35, 1);    /* sheets, expansions, modals, the bottom bar */
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);      /* entrances that travel: reveals, lifts, pops */
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);         /* the house curve (premium research, 2026-11-03): lifts, sheens, staged motion */
+    --dur-press: 100ms;    /* pointer-down feedback */
+    --dur-fast: 150ms;     /* tiny crossfades, icon swaps */
+    --dur-hover: 200ms;    /* hover states, presses, popovers */
+    --dur-base: 300ms;     /* page entry, standard transitions */
+    --dur-complex: 500ms;  /* route-line draw, data-bar fills */
+    --dur-hero: 600ms;     /* hero entrance only */
+    --dur-reveal: 700ms;   /* scroll-reveal travel */
+    --dur-lift: 350ms;     /* card hover lift */
+    --dur-seat: 120ms;     /* seat select pop */
+    --dur-shimmer: 2s;     /* skeleton shimmer sweep */
+    --dur-pulse: 2s;       /* ambient glow pulse */
+    --dur-route: 2.8s;     /* hero route-line journey cycle (traveler + rings) */
+    --stagger-grid: 60ms;  /* per-item step, card grids */
+    --stagger-list: 40ms;  /* per-item step, dense lists */
+    --stagger-max: 6;      /* never stagger beyond this many items */
+
+    /* Dark theme — "The Night Road" (Design System v1) */
+    --bg-primary: #0B0E13;
+    --bg-secondary: #10141B;
+    --bg-tertiary: #171C26;
+    --bg-elevated: #1E2531;
+    --border-subtle: rgba(255,255,255,0.08);
+    --border-default: rgba(255,255,255,0.14);
+    --text-primary: #F2F5F9;
+    --text-secondary: #A7B0BE;
+    /* Dark tertiary, re-measured 2026-11-05 (color note §6.2):
+       the old #6B7686 failed normal-text AA on every dark surface
+       (4.20 page / 4.01 secondary / 3.71 tertiary / 3.34 elevated),
+       exactly where small text-xs/text-sm tertiary copy sits.
+       #858F9F passes all four (5.92 / 5.65 / 5.22 / 4.71) while
+       staying below secondary (8.83 / 8.43 / 7.80 / 7.03), so the
+       primary > secondary > tertiary ladder still reads. */
+    --text-tertiary: #858F9F;
+    --accent: #2E7CF6;
+    /* Detail C2 (2026-11-25): white text on the old #4C93FF measured
+       3.03:1 — fails WCAG AA on every filled primary CTA in the dark
+       theme. The strong/hover pair now carries the deep lapis that
+       already passes in the light theme (white on #0B63E5 = 5.34:1);
+       the bright lapis stays where it belongs — icons, glows, links
+       (--accent) — so the lapis identity is untouched. */
+    --accent-strong: #0B63E5;
+    --accent-hover: #0A56C6;
+    --accent-ink: #FFFFFF;
+    /* Deep lapis for FILLED buttons carrying white text: white on
+       #2E7CF6 measures 3.94:1 (fails WCAG AA); white on #0B63E5 is
+       5.34:1 (passes). Bright lapis stays for icons/glows/links,
+       deep lapis carries the trust-critical CTAs. (Color research,
+       2026-11-03.) */
+    --accent-deep: #0B63E5;
+    --accent-deep-hover: #0A56C6;
+    --route-glow: #F5B544;
+    --amber-text: #F5B544;
+    --success: #34C77B;
+    --warning: #F5B544;
+    /* Error, softened 2026-11-05 (color-psychology session 4): the
+       old #FF6B5E sat at hue ~4.6° — inside the red zone the
+       cross-cultural data ties to anger/danger (Jonauskaite et al.
+       2020) and the achievement-context literature ties to failure
+       avoidance (Elliot & Maier). #FF7A6B moves the hue ~2° toward
+       coral/orange — still unmistakably an error (always paired
+       with icon + words, WCAG 1.4.1) but off the angriest point —
+       and it is LIGHTER, so every ratio improves: 7.59 / 7.25 /
+       6.70 / 6.05 on the four dark surfaces (was 6.92 / 6.61 /
+       6.11 / 5.51). CVD note: the error/success pair is separated
+       mainly by lightness under red-green deficiency (error L≈0.26
+       vs success L≈0.45), and lightness survives every deficiency
+       type. The ticket PRINT tokens stay #D93B2F (paper is a
+       document, not a screen). */
+    --error: #FF7A6B;
+    --glass-bg: rgba(11, 14, 19, 0.75);
+    /* Liquid glass (Elevation II): a sheen wash + a bright top edge */
+    --glass-sheen: rgba(255, 255, 255, 0.055);
+    --glass-edge: rgba(120, 175, 255, 0.10);
+    --shadow-color: rgba(2, 6, 16, 0.55);
+    /* Ambient breath glows (App shell) — a whisper, never a wash.
+       --ambient-b warmed 2026-11-05 (color-psychology session 4):
+       the old value was indigo #5E5CE6 (hue ~241°) — a violet-blue
+       that is NOT lapis and quietly split the "one blue family"
+       law wherever the shell breathed. It is now the lapis family's
+       own deep member (#0B63E5 at low alpha): the ambient field is
+       one stone, two depths. Token-only; no layout/motion change. */
+    --ambient-a: rgba(46, 124, 246, 0.05);
+    --ambient-b: rgba(11, 99, 229, 0.045);
+    --dust: rgba(190, 214, 255, 0.36);
+    --aurora-op: 0.5;
+    --glass-chrome-bg: rgba(8, 10, 14, 0.78);
+  }
+
+  :root[data-theme="light"] {
+    /* Light theme — "Day Road" (Design System v1) */
+    --bg-primary: #F5F6F8;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #ECEEF1;
+    --bg-elevated: #FFFFFF;
+    --border-subtle: #D9DCE2;
+    --border-default: #C9CED8;
+    --text-primary: #16181D;
+    --text-secondary: #5C6672;
+    /* Light tertiary, re-measured 2026-11-05 (color note §6.1):
+       the note's candidate #687182 passes the page bg (4.54:1) and
+       white cards (4.91:1) but FAILS on the tertiary surface itself
+       (4.23:1 on #ECEEF1), where real normal text sits (the "+N"
+       amenities badge on a bg-tertiary chip). #5F6B7A passes all
+       three surfaces (5.02 / 5.43 / 4.67), staying below secondary
+       (5.40 on page) so the ladder still reads, thinly. */
+    --text-tertiary: #5F6B7A;
+    --accent: #0B63E5;
+    --accent-strong: #0B63E5;
+    --accent-deep: #0B63E5;
+    --accent-deep-hover: #0A56C6;
+    --accent-hover: #0A56C6;
+    --accent-ink: #FFFFFF;
+    --route-glow: #F5B544;
+    /* Light semantics, deepened 2026-11-05 (color-psychology
+       session 4): all three failed normal-text AA on real light
+       surfaces (success 4.07 / 4.40 / 3.78, error 4.21 / 4.55 /
+       3.91, amber-text 3.21 / 3.47 / 2.98 on page / white /
+       tertiary). The 2026-11-04 color note §6.3 asked for exactly
+       this pass. New values pass AA on all three surfaces:
+       success #12753D = 5.34 / 5.77 / 4.97 (a deeper orchard green
+       — green carries the paradise/safety weight in Afghan and
+       Islamic culture, and "paid/confirmed" is the product's most
+       trust-loaded word; it deserves a green that can be read in
+       terminal sunlight); error #C93327 = 4.87 / 5.27 / 4.53 (hue
+       kept at red — on paper-light surfaces red reads as a plain
+       stop, and error text here always carries icon + words);
+       amber-text #99660A = 4.56 / 4.93 / 4.24 — passes page and
+       white, still short on the tertiary surface, where amber
+       text remains large/bold-only under the note's usage rule.
+       --route-glow itself is unchanged (#F5B544): on light
+       surfaces it is a graphic line/point, never text. */
+    --amber-text: #99660A;
+    --success: #12753D;
+    --warning: #99660A;
+    --error: #C93327;
+    --glass-bg: rgba(245, 246, 248, 0.75);
+    --glass-sheen: rgba(255, 255, 255, 0.5);
+    --glass-edge: rgba(255, 255, 255, 0.65);
+    --shadow-color: rgba(0,0,0,0.08);
+    --ambient-a: rgba(11, 99, 229, 0.036);
+    /* Warmed to lapis 2026-11-05 (session 4), same reasoning as
+       the dark theme: indigo #5E5CE6 out, deep lapis in. */
+    --ambient-b: rgba(11, 99, 229, 0.032);
+    --dust: rgba(11, 99, 229, 0.12);
+    --aurora-op: 0.3;
+    --glass-chrome-bg: rgba(245, 246, 248, 0.72);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Apple-feel taps: no double-tap zoom delay, no grey flash — a tap
+     answers instantly. */
+  button, a, select, input, label, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+  }
+
+  /* Default motion for bare interactive elements. Lives in the base
+     layer ON PURPOSE: component and utility transitions must be able to
+     override it (an un-layered rule would silently win over both). */
+  button, a, input, select, textarea {
+    transition-property: transform, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  [dir="rtl"] body {
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    /* Selection highlight at full strength on the family's light
+       member (2026-11-05, session 4). The old rule painted the
+       accent at 30% opacity — a weak, washed highlight that barely
+       announced itself. The full-strength #4C93FF is unmistakable
+       and the browser flips selected text dark against it
+       (theme ink #131A24 measures 5.77:1 on it — AA). The
+       highlight announces itself by hue + full saturation, not
+       by a translucent wash. */
+    background-color: var(--accent-strong);
+  }
+
+  :focus-visible {
+    /* Audited 2026-11-05 (color-psychology session 4) and left as
+       the accent: WCAG 1.4.11's 3:1 indicator bar is met on every
+       real surface — dark accent #2E7CF6 = 4.91 / 4.68 / 4.33 /
+       3.91, light accent #0B63E5 = 4.94 / 5.34 / 4.60. (An early
+       scare figure of 2.80:1 was accent-STRONG on light surfaces —
+       a combination the light theme never renders.) */
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  .glass-react {
+    opacity: 0 !important;
+  }
+  .dust-vel {
+    transform: none !important;
+  }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Tabular numbers — every price, time, countdown, seat count */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Type scale (Design System v1 §4) */
+  .text-display { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .text-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .text-title2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .text-title3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .text-headline { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .text-body { font-size: 17px; font-weight: 400; line-height: 1.47; }
+  .text-callout { font-size: 16px; line-height: 1.45; }
+  .text-subhead { font-size: 15px; line-height: 1.4; }
+  .text-footnote { font-size: 13px; line-height: 1.35; }
+  .text-caption { font-size: 12px; line-height: 1.3; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: 12px;
+    background-color: var(--accent-deep);
+  }
+  .btn-primary:hover {
+    background-color: var(--accent-deep-hover);
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: 12px;
+    background-color: var(--accent-deep);
+  }
+  .btn-accent:hover {
+    background-color: var(--accent-deep-hover);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border px-6 py-3 text-sm font-semibold active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: 12px;
+    border-color: var(--border-default);
+    background-color: transparent;
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+    border-radius: 12px;
+    background-color: color-mix(in srgb, var(--error) 12%, transparent);
+    color: var(--error);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium active:scale-[0.97];
+    border-radius: 12px;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+
+  .input-field {
+    @apply w-full border px-4 py-3 text-sm focus:outline-none;
+    border-radius: 12px;
+    background-color: var(--bg-primary);
+    border-color: var(--border-default);
+    color: var(--text-primary);
+    /* Carved-in well: one step darker than the surface it sits
+       in, with a soft inner top shadow (luminance stacking —
+       premium heroes research, 2026-11-03). */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+  .input-field::placeholder {
+    color: var(--text-tertiary);
+  }
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  .card {
+    @apply border;
+    border-radius: 18px;
+    background-color: var(--bg-secondary);
+    /* Material depth (owner: "way too flat", 2026-11-03): a
+       diagonal sheen from the top-left, a breath of lapis from
+       below, a lit top edge, and a real soft shadow — the card
+       is a surface in a lit space now, not a grey box. */
+    background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 44%, rgba(46, 124, 246, 0.055));
+    border-color: var(--border-subtle);
+    box-shadow: inset 0 1px 0 rgba(140, 180, 255, 0.09), 0 10px 22px -12px var(--shadow-color);
+  }
+
+  /* The single floating shadow tier (Design System v1 §5) */
+  .card-floating {
+    box-shadow: 0 10px 40px var(--shadow-color);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium;
+    border-radius: 999px;
+  }
+
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: var(--glass-bg);
+    /* Liquid glass: sheen wash from the top + a bright 1px top edge.
+       Both are STATIC paint (gradient + inset shadow) — they cost
+       nothing per scroll frame; the blur discipline is unchanged. */
+    background-image: linear-gradient(168deg, var(--glass-sheen) 0%, transparent 46%);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    border-color: var(--border-subtle);
+  }
+
+  /* Large glass panel (hero search form). Same discipline as .glass:
+     real blur only where GPUs cope (≥768px) — on phones it goes solid
+     in the Butter Pass media block at the bottom of this file. */
+  .glass-panel {
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background-color: var(--glass-bg);
+    background-image: linear-gradient(168deg, var(--glass-sheen) 0%, transparent 46%);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+  }
+
+  /* Reactive chrome glass (owner correction, 2026-11-02): the
+     header + bottom bar SAMPLE the page beneath them — real
+     backdrop blur + saturation, so their tint IS whatever color is
+     passing under the glass right now, at whatever speed. A painted
+     reflection band was tried first and rejected by the owner as
+     fake; this is the Apple mechanism itself. Scoped to the two
+     thin chrome strips only — panels and cards keep the mobile
+     solid discipline below. */
+  .glass-chrome {
+    background-color: var(--glass-chrome-bg);
+    backdrop-filter: blur(20px) saturate(175%);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    /* The refractive rim — iOS glass reads as a MATERIAL because its
+       edge bends light: a bright top bevel, a lit inner border, a
+       dimmer lower edge. Static paint, zero per-frame cost. */
+    box-shadow:
+      inset 0 1px 0 rgba(120, 175, 255, 0.22),
+      inset 0 0 0 1px rgba(96, 150, 240, 0.10),
+      inset 0 -1px 0 rgba(46, 124, 246, 0.05);
+  }
+  /* Logo shine (owner ask, 2026-11-02): the R carries a moving
+     light while scrolling. The sheen layer is masked by the mark's
+     own silhouette; the SDA rule above drives it. */
+  .logo-shine {
+    position: relative;
+    display: inline-flex;
+  }
+  .logo-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(130% 130% at 32% 28%, rgba(170, 205, 255, 0.34), rgba(70, 140, 255, 0.10) 52%, transparent 74%);
+    transform: translate3d(-7%, -5%, 0);
+    -webkit-mask-image: url('/logo-mark.webp');
+    mask-image: url('/logo-mark.webp');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  [dir="rtl"] .logo-shine::after {
+    transform: translate3d(7%, -5%, 0);
+  }
+  @keyframes logoShine {
+    from { transform: translate3d(-7%, -5%, 0); }
+    to { transform: translate3d(7%, 5%, 0); }
+  }
+  @keyframes logoShineRtl {
+    from { transform: translate3d(7%, -5%, 0); }
+    to { transform: translate3d(-7%, 5%, 0); }
+  }
+
+  /* iOS press bloom: glass controls brighten and dip when touched. */
+  .glass-press {
+    transition: transform var(--dur-hover) var(--ease-standard), filter var(--dur-hover) var(--ease-standard);
+  }
+  .glass-press:active {
+    transform: scale(0.93);
+    filter: brightness(1.15) drop-shadow(0 0 6px rgba(46, 124, 246, 0.55));
+  }
+  /* Velocity light: a luminous wash whose opacity is driven by the
+     --glass-vel custom property (Header's rAF loop writes it from
+     live scroll speed, decaying smoothly). Opacity only — the glass
+     brightens a touch while you fling and settles when you stop. */
+  .glass-react {
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--glass-vel, 0);
+    background: linear-gradient(168deg, rgba(46, 124, 246, 0.15), rgba(30, 90, 220, 0.06) 55%, transparent 82%);
+  }
+
+  /* One token transition for every button + input (durations/easings
+     come from the motion tokens, never literals). */
+  .btn-primary, .btn-accent, .btn-secondary, .btn-danger, .btn-ghost, .input-field {
+    transition: all var(--dur-hover) var(--ease-standard);
+  }
+
+  /* Theme changes crossfade surfaces too, not just the body — a switch
+     should feel like the light changed, not like half the screen jumped. */
+  .card, .glass {
+    transition: background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
+  }
+
+}
+
+/* Motion (Design System v1 §6 + Motion & Experience charter).
+   Every duration/easing below reads from the motion tokens in :root —
+   no literals. fadeRise is the single fade+rise keyframe: the old
+   fadeIn was byte-identical and is now an alias class, not a copy. */
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* THE INTRO (WorldIntro.tsx — council spec 2026-11-28): the mark
+   draws itself (dashoffset over pathLength=1; the stroke is gone
+   by 700ms, its draw complete at ~450ms), the fill settles beneath
+   it, the wordmark rises, the route hairline grows. Transform and
+   opacity only; the exit is a class change on the veil itself. */
+@keyframes introDraw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  64% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.intro-draw { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: introDraw 650ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+@keyframes introFill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.intro-fill { opacity: 0; animation: introFill 500ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+@keyframes introRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.intro-rise { opacity: 0; animation: introRise 360ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+@keyframes introLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.intro-line { transform: scaleX(0); animation: introLine 360ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+/* THE IMAGE HAND-OVER (WorldIntro.tsx, owner decision 2026-12-02
+   08:41 — the mark is his reference image itself): when the image
+   lands mid-intro its WRAPPER fades in over the draw-mark, fast
+   and clean (200ms, big-brain steer 2026-12-02), on the same lux
+   easing as every other intro move. THE STILLNESS DOCTRINE
+   (council consensus, ChatGPT + Teamily seats): the mark itself
+   does not move — no drift, no scale settle, no breathing, no
+   blend, no transform on the <img>; a fixed, confident
+   composition is what makes a photograph read as a master
+   object. All choreography lives in the environment layers:
+   this wrapper's fade, the pool's wake, the wordmark's rise,
+   the stage's exit dissolve. */
+.intro-mark-image { opacity: 0; animation: fadeOnly 200ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+/* THE POOL WAKES FIRST (big-brain steer 2026-12-02 — sequenced
+   reveal): the stage's baked light pool (WorldIntro.tsx) fades
+   and opens (scale 0.82 → 1 over 700ms on the lux curve) from
+   the veil's first frame, ahead of the mark; then ONE slow
+   exhale (poolDrift, 900ms one-shot, a few percent of scale and
+   a breath of extra travel toward the mark's mass) is its whole
+   "life" — at the council's ~0.2Hz class a literal loop cannot
+   exist inside a ~2s veil, and a loop that reads as a loop is
+   banned anyway. The translate(-50%, -50%) is baked into the
+   keyframes because the animation owns the transform while it
+   runs; the Tailwind translate classes on the element carry the
+   same values for the no-animation path. */
+@keyframes poolWake {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.82); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes poolDrift {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0.96; transform: translate(calc(-50% + 2px), calc(-50% - 1px)) scale(1.02); }
+}
+.intro-pool { opacity: 0; animation: poolWake 700ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards, poolDrift 900ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) 700ms forwards; }
+/* LOGO AS OBJECT (owner order 2026-12-01 23:33 — «make the logo
+   an object itself not a photo»): NO mask here. The reference
+   image carries TRUE ALPHA outside the silhouette (its black
+   matted by border flood-fill at build time — see the record
+   in WorldIntro.tsx), so the mark floats on the stage light
+   exactly as the alpha-rendered shader canvas did, and an
+   exact-silhouette mask would only hard-clip the soft rim the
+   render already carries. */
+/* THE RIPPLE (WorldIntro.tsx, smooth liquid exit — owner
+   refinement 2026-12-01 21:52): one thin lapis ring leaves the
+   mark's centre as the dissolve begins, a drop hitting water.
+   Transform + opacity only, one shot, never a loop. */
+@keyframes introRipple {
+  from { transform: translate(-50%, -50%) scale(0.6); opacity: 0.5; }
+  to { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+.intro-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52%;
+  aspect-ratio: 1;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: introRipple 800ms var(--ease-lux, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-2px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes barIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes shimmerSlide {
+  to { transform: translateX(100%); }
+}
+
+/* Cabin spring settle (bible §7): a tapped seat dips to .92, overshoots
+   to 1.03, and rests at 1 — a physical seat answering a touch. */
+@keyframes seatPop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes routeDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Keepsake arrival (bible §9): the ticket's check draws itself once
+   (dashoffset is a sanctioned one-shot, like the step-scene ticket
+   check) and the QR develops with one breath of scale — then both
+   rest. No loop: a kept object does not fidget. Calm/reduced-motion
+   show the finished frame (dashoffset defaults to 0, scale to 1). */
+.ticket-check-path {
+  stroke-dasharray: 24;
+  animation: ticketCheckDraw 550ms var(--ease-standard) 100ms both;
+}
+@keyframes ticketCheckDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.ticket-qr-develop {
+  animation: ticketQrDevelop 600ms var(--ease-standard) both;
+}
+@keyframes ticketQrDevelop {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-check-path, .ticket-qr-develop { animation: none; }
+}
+.calm .ticket-check-path, .calm .ticket-qr-develop { animation: none; }
+
+/* TEN-8 (2026-11-06): the QR scan-mode stage enters with one calm
+   fade + a breath of scale — transform/opacity only. In the calm and
+   still tiers, and under reduced motion, it is a plain swap: a gate
+   is no place for a show on a tired phone. */
+.qr-scan-in {
+  animation: qrScanIn var(--dur-base) var(--ease-standard) both;
+}
+@keyframes qrScanIn {
+  from { opacity: 0; transform: scale(0.97); }
+}
+.calm .qr-scan-in, .still .qr-scan-in { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .qr-scan-in { animation: none; }
+}
+
+/* ANIM-10 (2026-11-05, owner-ordered animations session): ten new
+   one-shot moments, each a different surface + technique, all inside
+   the smoothness budget — transform/opacity (incl. the independent
+   `scale`/`rotate` properties) only, no loops, no paint properties.
+   Every one rests in the calm + still tiers and under reduced motion
+   (the ticket precedent above); the state each one celebrates stays
+   fully visible at rest, so a stilled tier loses nothing but motion.
+   Research: hidden_files/research-2026-11-05-anim10.md. */
+
+/* 1 — the seats total acknowledges a tap: a single spring-settle nod
+   on the fare (the value itself never tweens — honesty law). */
+@keyframes totalNod {
+  0% { scale: 1; }
+  40% { scale: 1.08; }
+  70% { scale: 0.99; }
+  100% { scale: 1; }
+}
+.total-nod { display: inline-block; animation: totalNod var(--dur-hover) var(--ease-out); }
+
+/* 5 — a fresh passenger count arrives: the new digit pops in. */
+@keyframes countPop {
+  from { opacity: 0; scale: 1.35; }
+  to { opacity: 1; scale: 1; }
+}
+.count-pop { display: inline-block; animation: countPop var(--dur-fast) var(--ease-out); }
+
+/* 4 — the swap icon turns end-for-end when the cities trade places
+   (a half-turn reads identically in RTL, so no mirror rule needed). */
+@keyframes swapSpin {
+  from { rotate: 0deg; }
+  to { rotate: 180deg; }
+}
+.swap-spin { animation: swapSpin var(--dur-base) var(--ease-spring); }
+
+/* 3 — the update banner rises to be noticed, once (toast-class
+   entrance; distinct from .animate-bar-in's full-height bar slide). */
+@keyframes bannerRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.banner-rise { animation: bannerRise var(--dur-base) var(--ease-spring); }
+
+/* 6 — a nearly-full bus gets one two-beat settle on its seats-left
+   chip when the card lands; the count is real data, shown at rest. */
+@keyframes urgencySettle {
+  0% { scale: 1; }
+  30% { scale: 1.13; }
+  55% { scale: 1.04; }
+  100% { scale: 1; }
+}
+.urgency-settle { display: inline-flex; animation: urgencySettle var(--dur-base) var(--ease-out); }
+
+/* 10 — the along-the-way strip's stops glide in along the road, in
+   travel order (stagger capped by the house pattern), arriving from
+   the reading-direction side; RTL mirrors via the custom property. */
+.strip-glide { --glide-from: -14px; animation: stripGlide var(--dur-base) var(--ease-expo) both; }
+[dir="rtl"] .strip-glide { --glide-from: 14px; }
+@keyframes stripGlide {
+  from { opacity: 0; transform: translateX(var(--glide-from)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 7 — the city plate settles into its frame on the guide header:
+   a slow cinematic scale from just-past-full, once. */
+@keyframes plateSettle {
+  from { opacity: 0.35; scale: 1.045; }
+  to { opacity: 1; scale: 1; }
+}
+.plate-settle { animation: plateSettle var(--dur-reveal) var(--ease-expo); }
+
+/* 8 — the booking seal lands: one ring breathes out of the success
+   circle and is gone; the kept object does not fidget after. */
+@keyframes sealRing {
+  from { opacity: 0.55; scale: 0.62; }
+  to { opacity: 0; scale: 1.45; }
+}
+.seal-ring { animation: sealRing var(--dur-hero) var(--ease-expo) both; }
+
+/* 2 — the hold bar: the 10-minute seat hold as one linear scaleX
+   drain (duration set inline from the real remaining seconds at
+   banner mount). Transform-origin follows reading direction. In
+   the calm/still tiers and under reduced motion the bar is absent
+   entirely — the countdown digits still carry the truth there. */
+@keyframes holdDrain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.hold-bar-fill {
+  transform-origin: left center;
+  animation-name: holdDrain;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+[dir="rtl"] .hold-bar-fill { transform-origin: right center; }
+.calm .hold-bar, .still .hold-bar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hold-bar { display: none; }
+}
+
+/* 9 — guide section markers: a route dot travels a short rule under
+   each guide heading, scrubbed 1:1 by scroll (the house SDA pattern:
+   base state is the finished, fully-visible mark; the timeline only
+   moves it). Travel direction follows reading direction. */
+.guide-marker { --marker-x: 26px; }
+[dir="rtl"] .guide-marker { --marker-x: -26px; }
+.guide-marker-dot { transform: translateX(var(--marker-x)); }
+@keyframes markerTravel {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--marker-x)); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.calm):not(.still) .guide-marker-dot {
+      animation: markerTravel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* ANIM-10 tier law: every one-shot above rests in calm + still and
+   under reduced motion (charter §7.1 opt-out list, same change). */
+.calm .total-nod, .still .total-nod,
+.calm .count-pop, .still .count-pop,
+.calm .swap-spin, .still .swap-spin,
+.calm .banner-rise, .still .banner-rise,
+.calm .urgency-settle, .still .urgency-settle,
+.calm .plate-settle, .still .plate-settle,
+.calm .seal-ring, .still .seal-ring,
+.calm .strip-glide, .still .strip-glide { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .total-nod, .count-pop, .swap-spin, .banner-rise,
+  .urgency-settle, .plate-settle, .seal-ring,
+  .strip-glide { animation: none; }
+}
+
+/* Route journey — the hero line is alive: a light departs the origin,
+   glides the track, and the destination receives it with a soft ring.
+   Butter rules: transform + opacity only, on hairline-sized elements;
+   nothing repaints outside the track. All three beats share one cycle
+   (--dur-route) and one delay, so they stay in sync forever. Direction
+   follows reading direction: under [dir="rtl"] the traveler mirrors. */
+@keyframes routeTravel {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  10%  { opacity: 1; }
+  52%  { transform: translateX(345%); opacity: 1; }
+  62%  { transform: translateX(345%); opacity: 0; }
+  100% { transform: translateX(345%); opacity: 0; }
+}
+@keyframes routeTravelRtl {
+  0%   { transform: translateX(110%); opacity: 0; }
+  10%  { opacity: 1; }
+  52%  { transform: translateX(-345%); opacity: 1; }
+  62%  { transform: translateX(-345%); opacity: 0; }
+  100% { transform: translateX(-345%); opacity: 0; }
+}
+@keyframes destRing {
+  0%, 50%   { transform: scale(0.6); opacity: 0; }
+  60%       { opacity: 0.55; }
+  78%, 100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes originHalo {
+  0%        { transform: scale(0.7); opacity: 0.5; }
+  32%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* Ambient breath — the site is quietly alive. Two soft radial glows sit
+   fixed behind everything; only their opacity breathes, on mismatched
+   slow cycles (9s / 13s) so the pair never visibly repeats. Radial
+   gradients are soft by construction: no blur filter, no layout, no
+   repaint beyond the composited layer. Felt, not seen. */
+@keyframes ambientBreath {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+/* The drift (Elevation II, owner's "more live background" order): the
+   glows also wander a few px on long mismatched cycles, transform-only
+   on the composited fixed layer — the sky moves, the paint doesn't. */
+@keyframes ambientDriftA {
+  from { transform: translate3d(-14px, -6px, 0) scale(1); }
+  to   { transform: translate3d(18px, 10px, 0) scale(1.06); }
+}
+@keyframes ambientDriftB {
+  from { transform: translate3d(12px, 8px, 0) scale(1.05); }
+  to   { transform: translate3d(-16px, -10px, 0) scale(1); }
+}
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ambient-glow-a {
+  background: radial-gradient(560px 420px at 12% -4%, var(--ambient-a), transparent 70%);
+  animation: ambientBreath 9s ease-in-out infinite alternate, ambientDriftA 26s ease-in-out infinite alternate;
+}
+.ambient-glow-b {
+  background: radial-gradient(640px 480px at 88% 104%, var(--ambient-b), transparent 70%);
+  animation: ambientBreath 13s ease-in-out infinite alternate-reverse, ambientDriftB 34s ease-in-out infinite alternate;
+}
+
+/* Aurora wash: an oversized gradient sky that pans almost
+   imperceptibly slowly (46s) — the gradient is baked into the layer
+   once; only the layer's transform moves. Never animate
+   background-position (repaints every frame). */
+.aurora {
+  position: absolute;
+  inset: -22%;
+  opacity: var(--aurora-op);
+  background:
+    radial-gradient(42% 34% at 22% 30%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(38% 30% at 78% 62%, rgba(94, 92, 230, 0.06), transparent 70%),
+    radial-gradient(30% 26% at 55% 88%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%);
+  animation: auroraPan 46s var(--ease-standard) infinite alternate;
+}
+@keyframes auroraPan {
+  from { transform: translate3d(-2.2%, -1.2%, 0) rotate(-1.1deg) scale(1.02); }
+  to { transform: translate3d(2.2%, 1.4%, 0) rotate(1.2deg) scale(1.07); }
+}
+
+/* Dust: two mote fields, each a single dot element whose box-shadow
+   list paints the whole field ONCE into one composited layer.
+   The wrapper takes the scroll-driven parallax (SDA block below);
+   the field itself takes the slow time drift. No JS, no canvas,
+   no per-frame paint — the "particles" cost one layer each. */
+.dust-a,
+.dust-b,
+.dust-c,
+.dust-d {
+  position: absolute;
+  inset: 0;
+}
+.dust-field {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  background: var(--dust);
+}
+.dust-a-field {
+  width: 2px;
+  height: 2px;
+  opacity: 0.4;
+  box-shadow:
+      66.8vw 116.2vh 0 0 var(--dust),
+      44.5vw 75.6vh 0 0 var(--dust),
+      14.4vw 5.3vh 0 0 var(--dust),
+      99.0vw 23.9vh 0 0 var(--dust),
+      110.5vw 117.5vh 0 0 var(--dust),
+      72.8vw 115.3vh 0 0 var(--dust),
+      93.9vw 106.1vh 0 0 var(--dust),
+      70.6vw 83.0vh 0 0 var(--dust),
+      48.1vw 94.3vh 0 0 var(--dust),
+      69.9vw 94.6vh 0 0 var(--dust),
+      64.5vw 117.6vh 0 0 var(--dust),
+      6.5vw 10.2vh 0 0 var(--dust),
+      103.3vw 8.7vh 0 0 var(--dust),
+      91.2vw 64.0vh 0 0 var(--dust),
+      116.9vw 2.4vh 0 0 var(--dust),
+      42.4vw 66.9vh 0 0 var(--dust),
+      8.2vw 99.9vh 0 0 var(--dust),
+      85.1vw 70.8vh 0 0 var(--dust),
+      14.1vw 26.4vh 0 0 var(--dust),
+      59.3vw 93.5vh 0 0 var(--dust),
+      11.7vw 104.4vh 0 0 var(--dust),
+      61.6vw 51.5vh 0 0 var(--dust),
+      14.7vw 76.1vh 0 0 var(--dust),
+      67.2vw 18.7vh 0 0 var(--dust),
+      85.2vw 38.0vh 0 0 var(--dust),
+      14.1vw 83.5vh 0 0 var(--dust),
+      2.7vw 58.1vh 0 0 var(--dust),
+      114.4vw 84.4vh 0 0 var(--dust),
+      40.5vw 96.9vh 0 0 var(--dust),
+      51.3vw 47.8vh 0 0 var(--dust),
+      27.1vw 49.4vh 0 0 var(--dust),
+      32.2vw 0.4vh 0 0 var(--dust),
+      35.5vw 19.2vh 0 0 var(--dust),
+      84.4vw 17.4vh 0 0 var(--dust),
+      110.3vw 54.1vh 0 0 var(--dust),
+      59.3vw 58.7vh 0 0 var(--dust),
+      90.5vw 10.8vh 0 0 var(--dust),
+      71.8vw 98.6vh 0 0 var(--dust),
+      21.5vw 39.5vh 0 0 var(--dust),
+      90.9vw 21.9vh 0 0 var(--dust),
+      85.1vw 45.0vh 0 0 var(--dust),
+      43.9vw 80.3vh 0 0 var(--dust),
+      34.8vw 86.3vh 0 0 var(--dust),
+      62.4vw 55.5vh 0 0 var(--dust),
+      77.5vw 41.2vh 0 0 var(--dust),
+      106.2vw 96.2vh 0 0 var(--dust),
+      57.2vw 54.2vh 0 0 var(--dust),
+      4.4vw 85.4vh 0 0 var(--dust),
+      59.7vw 31.0vh 0 0 var(--dust),
+      47.3vw 7.4vh 0 0 var(--dust),
+      66.6vw 97.1vh 0 0 var(--dust),
+      95.9vw 85.8vh 0 0 var(--dust),
+      23.1vw 39.7vh 0 0 var(--dust),
+      78.2vw 14.7vh 0 0 var(--dust),
+      111.0vw 110.0vh 0 0 var(--dust),
+      81.3vw 2.9vh 0 0 var(--dust),
+      103.5vw 92.0vh 0 0 var(--dust),
+      110.7vw 66.4vh 0 0 var(--dust),
+      96.8vw 95.4vh 0 0 var(--dust),
+      68.2vw 76.4vh 0 0 var(--dust),
+      116.1vw 97.5vh 0 0 var(--dust),
+      31.7vw 60.5vh 0 0 var(--dust),
+      109.8vw 96.2vh 0 0 var(--dust),
+      75.8vw 58.9vh 0 0 var(--dust),
+      80.4vw 60.1vh 0 0 var(--dust),
+      36.7vw 24.5vh 0 0 var(--dust),
+      117.9vw 69.1vh 0 0 var(--dust),
+      47.7vw 61.1vh 0 0 var(--dust),
+      32.5vw 81.4vh 0 0 var(--dust),
+      103.7vw 35.6vh 0 0 var(--dust);
+  animation: dustDriftA 55s var(--ease-standard) infinite alternate;
+}
+.dust-b-field {
+  width: 3px;
+  height: 3px;
+  opacity: 0.62;
+  box-shadow:
+      12.9vw 97.5vh 0 0 var(--dust),
+      75.1vw 98.3vh 0 0 var(--dust),
+      84.8vw 78.0vh 0 0 var(--dust),
+      11.6vw 21.2vh 0 0 var(--dust),
+      111.7vw 88.1vh 0 0 var(--dust),
+      40.9vw 43.1vh 0 0 var(--dust),
+      40.2vw 100.6vh 0 0 var(--dust),
+      82.6vw 38.1vh 0 0 var(--dust),
+      102.2vw 3.9vh 0 0 var(--dust),
+      96.6vw 65.6vh 0 0 var(--dust),
+      33.3vw 106.2vh 0 0 var(--dust),
+      93.8vw 60.3vh 0 0 var(--dust),
+      96.7vw 62.7vh 0 0 var(--dust),
+      98.7vw 38.4vh 0 0 var(--dust),
+      114.0vw 89.6vh 0 0 var(--dust),
+      53.1vw 41.6vh 0 0 var(--dust),
+      33.8vw 83.8vh 0 0 var(--dust),
+      67.2vw 47.1vh 0 0 var(--dust),
+      85.2vw 80.3vh 0 0 var(--dust),
+      48.8vw 12.4vh 0 0 var(--dust),
+      90.1vw 49.9vh 0 0 var(--dust),
+      8.8vw 94.2vh 0 0 var(--dust),
+      22.7vw 62.8vh 0 0 var(--dust),
+      86.3vw 86.8vh 0 0 var(--dust),
+      74.3vw 50.5vh 0 0 var(--dust),
+      21.1vw 48.2vh 0 0 var(--dust);
+  animation: dustDriftB 38s var(--ease-standard) infinite alternate;
+}
+.dust-c-field {
+  width: 3px;
+  height: 3px;
+  opacity: 0.44;
+  box-shadow:
+      38.2vw 17.8vh 0 0 var(--dust),
+      76.8vw 8.5vh 0 0 var(--dust),
+      63.2vw 43.2vh 0 0 var(--dust),
+      6.8vw 59.9vh 0 0 var(--dust),
+      4.4vw 51.2vh 0 0 var(--dust),
+      8.2vw 10.7vh 0 0 var(--dust),
+      50.1vw 97.6vh 0 0 var(--dust),
+      14.6vw 26.3vh 0 0 var(--dust),
+      74.0vw 111.8vh 0 0 var(--dust),
+      68.1vw 46.8vh 0 0 var(--dust),
+      115.2vw 5.5vh 0 0 var(--dust),
+      101.3vw 34.2vh 0 0 var(--dust),
+      17.0vw 13.9vh 0 0 var(--dust),
+      36.4vw 96.3vh 0 0 var(--dust),
+      21.3vw 68.6vh 0 0 var(--dust),
+      75.4vw 43.9vh 0 0 var(--dust),
+      64.6vw 7.4vh 0 0 var(--dust),
+      7.0vw 24.3vh 0 0 var(--dust),
+      80.3vw 50.5vh 0 0 var(--dust),
+      37.1vw 69.1vh 0 0 var(--dust),
+      53.5vw 35.4vh 0 0 var(--dust),
+      93.7vw 82.5vh 0 0 var(--dust),
+      28.8vw 67.8vh 0 0 var(--dust),
+      62.0vw 103.3vh 0 0 var(--dust),
+      86.1vw 34.0vh 0 0 var(--dust),
+      115.7vw 13.9vh 0 0 var(--dust),
+      49.3vw 89.3vh 0 0 var(--dust),
+      17.9vw 57.7vh 0 0 var(--dust),
+      4.6vw 78.8vh 0 0 var(--dust),
+      90.2vw 67.6vh 0 0 var(--dust);
+  animation: dustDriftC 47s var(--ease-standard) infinite alternate;
+}
+.dust-d-field {
+  width: 2px;
+  height: 2px;
+  opacity: 0.26;
+  transform-origin: 60vw 55vh;
+  box-shadow:
+      47.7vw 23.6vh 0 0 var(--dust),
+      21.1vw 29.3vh 0 0 var(--dust),
+      89.7vw 29.6vh 0 0 var(--dust),
+      45.2vw 80.7vh 0 0 var(--dust),
+      63.6vw 110.7vh 0 0 var(--dust),
+      57.7vw 49.8vh 0 0 var(--dust),
+      72.4vw 25.6vh 0 0 var(--dust),
+      106.4vw 44.1vh 0 0 var(--dust),
+      45.8vw 80.5vh 0 0 var(--dust),
+      18.0vw 77.9vh 0 0 var(--dust),
+      100.3vw 40.0vh 0 0 var(--dust),
+      111.7vw 62.4vh 0 0 var(--dust),
+      91.4vw 55.3vh 0 0 var(--dust),
+      47.5vw 31.8vh 0 0 var(--dust),
+      0.9vw 24.0vh 0 0 var(--dust),
+      116.8vw 63.0vh 0 0 var(--dust),
+      54.5vw 106.2vh 0 0 var(--dust),
+      71.5vw 115.3vh 0 0 var(--dust),
+      42.2vw 25.5vh 0 0 var(--dust),
+      108.7vw 19.0vh 0 0 var(--dust),
+      93.4vw 70.3vh 0 0 var(--dust),
+      116.0vw 111.4vh 0 0 var(--dust),
+      77.9vw 4.4vh 0 0 var(--dust),
+      2.7vw 55.9vh 0 0 var(--dust),
+      96.7vw 9.6vh 0 0 var(--dust),
+      50.2vw 10.2vh 0 0 var(--dust),
+      36.6vw 0.7vh 0 0 var(--dust),
+      38.9vw 61.8vh 0 0 var(--dust),
+      23.7vw 92.9vh 0 0 var(--dust),
+      6.5vw 24.9vh 0 0 var(--dust),
+      30.4vw 47.7vh 0 0 var(--dust),
+      90.1vw 41.7vh 0 0 var(--dust),
+      82.0vw 108.8vh 0 0 var(--dust),
+      15.4vw 101.9vh 0 0 var(--dust),
+      70.8vw 88.2vh 0 0 var(--dust),
+      71.7vw 48.2vh 0 0 var(--dust),
+      11.4vw 17.0vh 0 0 var(--dust),
+      20.5vw 21.0vh 0 0 var(--dust),
+      17.2vw 24.5vh 0 0 var(--dust),
+      66.2vw 90.9vh 0 0 var(--dust),
+      94.2vw 99.8vh 0 0 var(--dust),
+      13.8vw 97.0vh 0 0 var(--dust),
+      21.9vw 8.5vh 0 0 var(--dust),
+      34.0vw 69.1vh 0 0 var(--dust);
+  animation: dustDriftD 70s var(--ease-standard) infinite alternate;
+}
+@keyframes dustDriftC {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(14px, -20px, 0); }
+}
+@keyframes dustDriftD {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-8px, -12px, 0) rotate(1.3deg); }
+}
+@keyframes dustDriftA {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-14px, -26px, 0); }
+}
+@keyframes dustDriftB {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(10px, -16px, 0); }
+}
+@keyframes dustScrollA {
+  from { transform: translateY(6px); }
+  to { transform: translateY(-96px); }
+}
+@keyframes dustScrollB {
+  from { transform: translateY(-30px); }
+  to { transform: translateY(80px); }
+}
+@keyframes dustScrollC {
+  from { transform: translateY(0); }
+  to { transform: translateY(-170px); }
+}
+@keyframes dustScrollD {
+  from { transform: translateY(10px); }
+  to { transform: translateY(-230px); }
+}
+
+/* Scroll wind layer: App's rAF loop writes this element's transform
+   directly, integrating the live scroll velocity — the field flows
+   slowly on a gentle scroll and streams on a fling, each field at
+   its own rate and direction. No CSS animation belongs here. */
+.dust-vel {
+  position: absolute;
+  inset: 0;
+}
+
+/* Route marquee — a slow river of journeys under the hero. Constant
+   linear crawl (its nature, like the shimmer); the track holds the set
+   twice and slides half its width. Mirrors under RTL. Pauses on hover. */
+@keyframes marqueeSlide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marqueeSlideRtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+.marquee-track {
+  animation: marqueeSlide 64s linear infinite;
+}
+[dir="rtl"] .marquee-track {
+  animation-name: marqueeSlideRtl;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+/* Jump-row edge fades (hourly deep research run 6, 2026-11-30): 28px
+   strips that stand at the edges of the Sections jump row where more
+   tabs hide — the --w-field solid fading out, so a cut tab reads as
+   "more this way" instead of a broken edge. pointer-events:none: they
+   never trap a tap. Shown only where hidden content is measured
+   (React state), never where the row fits. Logical edges: start/end
+   follow the reading direction, so each gradient flips in RTL. They
+   are siblings of the scroller, NOT a mask on the sticky row — a mask
+   would fade the row's opaque background and let page text show
+   through the faded band. */
+/* SKIP LINK (hourly deep research run 7, 2026-11-30 — WCAG 2.4.1 /
+   G1, GOV.UK skip-link pattern): the first tab stop on every world
+   page. Visually hidden until focused — then a fixed lapis bar at
+   the viewport's reading-start top, above the intro veil (z 80) and
+   the sticky header (z 50). Fixed, not in-flow, so revealing it
+   never shifts the page; the logical inset mirrors it in RTL. The
+   white inner ring reads on the lapis bar; the bar's text is the
+   page language's own skip label. */
+.w-skip-link {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 90;
+  padding: 12px 16px;
+  background: var(--w-lapis);
+  color: #fff;
+  /* Hidden until focused: the GOV.UK visually-hidden-focusable
+     register — clipped to a 1px box, never display:none (which
+     would drop it from the tab order entirely). */
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.w-skip-link:focus-visible {
+  clip-path: none;
+  height: auto;
+  width: auto;
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+/* The programmatic focus target: GOV.UK suppresses the ring on the
+   element the skip link focuses (it is not interactive; the next
+   Tab lands on a real control with the standard ring). The class
+   leaves on blur, so the suppression never outlives the skip. */
+.w-skip-target:focus {
+  outline: none;
+}
+
+/* READING MEASURE (hourly run 13 brief, built run 18): the story
+   column is 52ch, not a fixed 680px — the editorial standard is
+   60–75 characters per full line, and ch units are font-relative
+   so one rule serves EN/FA/PS. 66ch measured 80–89 (median full
+   line, 3 stories x 3 langs, local preview) — the band needs
+   52ch for this font stack; the number comes from the live
+   measurement, never from font arithmetic. Logical property:
+   RTL mirrors free. */
+.w-measure {
+  max-inline-size: 52ch;
+}
+
+/* READING MODE (color-systems sweep #24 L13, built run 50): an
+   opt-in warm-paper reading column on story pages only. The
+   reader taps the "Reading mode" pill; the article gains
+   .w-reading and every .w-measure prose slab re-points its
+   --w-* tokens at warm paper — the page, hero, stepper, photo
+   essay, travel card and related rail keep the settled dark
+   identity. Photos themselves never change (opaque images);
+   only the text sitting on the paper recolors, as paper
+   typography. Tokens measured, not asserted, on paper #f4f1e9:
+   ink #1c1b18 15.26:1 · muted #5c584e 6.28:1 · accent #3a5675
+   6.72:1 · credit #6b655b 5.11:1 — all AA+. The brief's #496d90
+   measures 4.80:1 (passes AA) but the council-calibrated #3a5675
+   holds the margin on small data text, so it is the accent.
+   One paper in both themes: the mode IS the paper; the brief's
+   dark reading accent #b3c5d7 belongs to a dark-paper variant
+   that is not built. The slab's padding never narrows the text:
+   the measure grows by exactly the padding, so the prose keeps
+   its 52ch. */
+:root {
+  --reading-paper: #f4f1e9;
+  --reading-plate: #ece7d8;
+  --reading-ink: #1c1b18;
+  --reading-muted: #5c584e;
+  --reading-accent: #3a5675;
+  --reading-credit: #6b655b;
+  --reading-rule: rgba(28, 27, 24, 0.16);
+  --reading-rule-strong: rgba(28, 27, 24, 0.3);
+}
+.w-reading .w-measure {
+  --w-field: var(--reading-paper);
+  --w-plate: var(--reading-plate);
+  --w-plate-2: #e2dcc9;
+  --w-ink: var(--reading-ink);
+  --w-body: var(--reading-ink);
+  --w-data: var(--reading-muted);
+  --w-lapis: var(--reading-accent);
+  --w-lapis-deep: var(--reading-accent);
+  --w-lapis-fill: var(--reading-accent);
+  --w-rule: var(--reading-rule);
+  --w-rule-strong: var(--reading-rule-strong);
+  --w-photo-credit: var(--reading-credit);
+  background: var(--reading-paper);
+  border-radius: 16px;
+  max-inline-size: calc(52ch + 2.5rem);
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .w-reading .w-measure {
+    max-inline-size: calc(52ch + 4rem);
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* DROP CAP — EN ONLY (hourly run 13 brief, built run 18): the first
+   letter of the first paragraph of section 1, display font, 3 lines
+   deep, lapis ink. ::first-letter keeps the word one text node for
+   screen readers (never a split span). FA/PS get NO drop cap:
+   ::first-letter on joining Perso-Arabic script breaks the cursive
+   join — the :lang(en) guard is the hard rule, not a preference. */
+.w-dropcap:lang(en)::first-letter {
+  font-family: 'Sora', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 0.78;
+  /* EN-only by the :lang(en) guard, and EN pages are always LTR —
+     a physical float is the safe value here (logical float values
+     are not yet uniformly supported). */
+  float: left;
+  padding-block-start: 0.06em;
+  padding-inline-end: 0.14em;
+  color: var(--w-lapis);
+}
+
+/* READING-PROGRESS HAIRLINE (hourly run 13 brief, built run 18):
+   3px lapis bar at the viewport's top edge, driven by the same
+   scroll-driven-animation technique the home hero already ships
+   (@supports + .calm gates). No-SDA browsers keep it at scaleX(0):
+   invisible, never broken. aria-hidden — it carries no information
+   a screen reader needs. Story pages only. */
+.w-read-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--w-lapis);
+  /* Grows from the reading-start edge — physical origins, because
+     `transform-origin: inline-start` is NOT a valid value in Chrome
+     (CSS.supports false; the bar grew from the centre instead).
+     RTL mirrors via the [dir] override below. */
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 95;
+  pointer-events: none;
+}
+[dir="rtl"] .w-read-progress {
+  transform-origin: right center;
+}
+@supports (animation-timeline: scroll()) {
+  /* The identity bezier IS linear: a scroll-driven progress bar must map
+     scroll 1:1, and `ease` would lie about position (MDN, "Scroll progress
+     animations in CSS"). Written as cubic-bezier(0,0,1,1) — never the
+     `linear` keyword — so the §1 probe's blanket keyword ban stays intact. */
+  html:not(.calm) .w-read-progress {
+    animation: wReadProgress cubic-bezier(0, 0, 1, 1) both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes wReadProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Sticky-graphic stepper (editorial-magazines brief, run 37):
+   the timeline's state changes are discrete index flips, so the
+   motion is only the fill/opacity transitions — and those die
+   under reduced motion or .calm while the observer logic keeps
+   working (the reader still gets the right step, instantly). */
+.w-stepper-dot { transition: fill 360ms var(--ease-lux), stroke 360ms var(--ease-lux); }
+.w-stepper-line { transition: stroke-dashoffset 500ms var(--ease-lux); }
+.w-stepper-year { font-size: 15px; font-weight: 600; transition: fill 500ms var(--ease-lux); }
+.w-stepper-step { transition: opacity 420ms var(--ease-lux); }
+@media (prefers-reduced-motion: reduce) {
+  .w-stepper-dot, .w-stepper-line, .w-stepper-year, .w-stepper-step { transition: none; }
+}
+html.calm .w-stepper-dot, html.calm .w-stepper-line, html.calm .w-stepper-year, html.calm .w-stepper-step { transition: none; }
+
+/* PHOTO ESSAY (photos-media brief, run 38; built run 47): one
+   photograph per scroll stop — the NYT essay grammar. The snap
+   lives on <html> only while a story with an essay is mounted
+   (the component adds .w-essay-snap); it is mandatory on desktop
+   hover, proximity on touch (a fling still passes stops), and
+   killed under reduced motion or .calm. scroll-padding clears
+   the 56px sticky world header. No 100vh sizing anywhere: the
+   figures are aspect-ratio driven, so no viewport-resize thrash
+   on cheap Androids. */
+.w-essay-stop { scroll-snap-align: start; }
+.w-essay-stop + .w-essay-stop { margin-top: 3.5rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.w-essay-snap:not(.calm) { scroll-snap-type: y mandatory; scroll-padding-top: 72px; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  html.w-essay-snap:not(.calm) { scroll-snap-type: y proximity; scroll-padding-top: 72px; }
+}
+
+/* SCROLL-SNAP REELS (motion-animation brief 2026-12-02-0014, L6/L14;
+   built run 52): the site's horizontal card strips — the rulers strip
+   on door pages, the along-the-way strips on route/search pages — snap
+   to whole cards instead of stopping mid-card, and flash a one-shot
+   beckon chevron at the inline-end edge. The snap split follows the
+   photo essay's own precedent (mandatory on hover-capable pointers,
+   proximity on touch — a fling still passes stops). Council deviations
+   from the brief, both seats agreeing: proximity on touch, not
+   mandatory everywhere (mandatory + stop:always feels sticky on
+   flings); NO scroll-snap-stop: always, so a fast fling may pass
+   cards; the beckon is 0.9s, not 1.8s (a micro-cue past ~800ms
+   annoys), and it animates a cue OUTSIDE the scroller — never a
+   transform on the scroll container itself. Killed under reduced
+   motion or .calm; the snap itself is scroll behaviour, not an
+   animation, so it stays. */
+.w-reel { overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.w-reel > * { scroll-snap-align: start; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.calm) .w-reel { scroll-snap-type: x mandatory; }
+}
+.w-reel-wrap { position: relative; }
+.w-reel-cue {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm) .w-reel-cue { animation: w-reel-beckon 0.9s var(--ease-expo) 0.7s 1 both; }
+  /* dir lives on <html> itself, so the override must chain onto the
+     html selector — a descendant [dir="rtl"] combinator never matches. */
+  html:not(.calm)[dir="rtl"] .w-reel-cue { animation-name: w-reel-beckon-rtl; }
+}
+@keyframes w-reel-beckon {
+  0% { opacity: 0; transform: translateX(0); }
+  30% { opacity: 1; transform: translateX(0); }
+  70% { opacity: 1; transform: translateX(8px); }
+  100% { opacity: 0; transform: translateX(8px); }
+}
+@keyframes w-reel-beckon-rtl {
+  0% { opacity: 0; transform: translateX(0); }
+  30% { opacity: 1; transform: translateX(0); }
+  70% { opacity: 1; transform: translateX(-8px); }
+  100% { opacity: 0; transform: translateX(-8px); }
+}
+
+/* FINDER HIGHLIGHT (finder brief run 42, fix 4; built run 48):
+   the match-term mark — the library's own data colour (lapis
+   fill) at low alpha, ink text, never a second hue. Token-level
+   only: a printed token is marked when its folded form equals a
+   query token or that token's fuzzy target. */
+.w-mark {
+  background: color-mix(in srgb, var(--w-lapis-fill) 15%, transparent);
+  color: var(--w-ink);
+  border-radius: 2px;
+}
+
+.w-jump-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+}
+.w-jump-fade-start {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, var(--w-field), transparent);
+}
+[dir="rtl"] .w-jump-fade-start {
+  background: linear-gradient(to left, var(--w-field), transparent);
+}
+.w-jump-fade-end {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, var(--w-field), transparent);
+}
+[dir="rtl"] .w-jump-fade-end {
+  background: linear-gradient(to right, var(--w-field), transparent);
+}
+
+/* Scroll progress — the route told as a bar at the header's top edge.
+   JS writes scaleX (rAF-throttled); origin follows reading direction. */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[dir="rtl"] .scroll-progress {
+  transform-origin: right center;
+}
+
+/* Card sheen — a light wedge sweeps content cards on hover, transform
+   only (the shimmer's technique without a background animation). */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--text-primary) 7%, transparent) 50%, transparent 58%);
+  transform: translateX(-120%);
+  transition: transform var(--dur-complex) var(--ease-standard);
+}
+.card-sheen:hover::after {
+  transform: translateX(120%);
+}
+[dir="rtl"] .card-sheen::after {
+  transform: translateX(120%);
+}
+[dir="rtl"] .card-sheen:hover::after {
+  transform: translateX(-120%);
+}
+
+/* Page entry: content rises 8px + fades */
+.animate-page {
+  animation: fadeRise var(--dur-base) var(--ease-standard) both;
+}
+
+.animate-rise {
+  animation: fadeRise var(--dur-base) var(--ease-standard) both;
+}
+
+.animate-fade-in {
+  animation: fadeRise var(--dur-base) var(--ease-standard) both;
+}
+
+/* Pure opacity crossfade — for swapping labels/icons in place, where a
+   vertical rise would read as a hop (rotating hero cities, theme icon,
+   accordion answers, seat summary rows). */
+.animate-crossfade {
+  animation: fadeOnly var(--dur-base) var(--ease-standard) both;
+}
+
+/* Page-transition language (design5, 2026-11-05): leave fast, arrive
+   gently. The router already runs same-document View Transitions;
+   until now they played the browser's default crossfade — same curve,
+   same length both ways, so leaving felt as slow as arriving. Now the
+   old page leaves in 160 ms on an accelerating fade (it is already
+   gone from the user's attention) and the new page arrives over
+   280 ms on the house expo. Opacity only: the snapshots are flat
+   images, and a transform on them would soften text for nothing.
+   In the still tier the swap is instant — the router's JS gate can
+   only see prefers-reduced-motion, so these rules are the CSS half
+   of the same promise for the tier JS cannot see. */
+::view-transition-old(root) {
+  animation: vtLeave 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: vtArrive 280ms var(--ease-expo) both;
+}
+@keyframes vtLeave {
+  to { opacity: 0; }
+}
+@keyframes vtArrive {
+  from { opacity: 0; }
+}
+html.still ::view-transition-old(root),
+html.still ::view-transition-new(root) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Loading patience (design5, 2026-11-05): a wait that resolves in
+   under ~200 ms should never be seen — a flashed spinner or skeleton
+   reads as slowness, not speed (the Doherty band). A loader carrying
+   this class holds its layout space from the first frame (so the
+   page never jumps when it appears) but stays invisible until the
+   wait is real, then fades in on the standard entry. */
+.loader-appear {
+  animation: fadeOnly var(--dur-base) var(--ease-standard) 200ms both;
+}
+
+/* Segmented thumb (design5, 2026-11-05): the hero trip-type control's
+   chosen segment is ONE thumb that glides between the two equal
+   segments instead of two buttons swapping backgrounds — the Apple
+   segmented pattern. Transform only, on the charter's spring curve;
+   under [dir=rtl] the first segment sits at inline-start (the right),
+   so the glide mirrors physically. The global reduced-motion block
+   flattens the transition to instant; the thumb still lands true. */
+.seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9999px;
+  background: var(--text-primary);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 300ms var(--ease-spring);
+  pointer-events: none;
+}
+.seg-thumb[data-active="1"] {
+  transform: translateX(100%);
+}
+[dir="rtl"] .seg-thumb[data-active="1"] {
+  transform: translateX(-100%);
+}
+
+/* Hero-scale entrance (30px travel) — hero and the ticket only */
+.animate-slide-up {
+  animation: slideUp var(--dur-hero) var(--ease-standard) both;
+}
+
+/* Centered surfaces: modals, the auth card, the ticket success mark */
+.animate-scale-in {
+  animation: scaleIn var(--dur-base) var(--ease-spring) both;
+}
+
+/* Anchored surfaces: dropdowns + popovers grow from their anchor corner
+   (menus are physically right-anchored in both directions). Fast. */
+.animate-pop {
+  transform-origin: top right;
+  animation: popIn var(--dur-hover) var(--ease-out) both;
+}
+
+/* The mobile bottom bar slides up into place when it (re)appears */
+.animate-bar-in {
+  animation: barIn var(--dur-base) var(--ease-spring) both;
+}
+
+/* Seat selection pop */
+.seat-pop {
+  animation: seatPop var(--dur-hover) var(--ease-spring);
+}
+
+/* Route line draw — origin follows reading direction */
+.route-line-draw {
+  transform-origin: left center;
+  animation: routeDraw var(--dur-complex) var(--ease-standard) both;
+}
+[dir="rtl"] .route-line-draw {
+  transform-origin: right center;
+}
+
+/* Route journey beats (hero RouteLine, animated only) */
+.route-traveler {
+  opacity: 0;
+  animation: routeTravel var(--dur-route) cubic-bezier(0.4, 0.1, 0.3, 1) infinite;
+  animation-delay: 0.8s;
+}
+[dir="rtl"] .route-traveler {
+  animation-name: routeTravelRtl;
+}
+.route-dest-ring {
+  opacity: 0;
+  animation: destRing var(--dur-route) var(--ease-out) infinite;
+  animation-delay: 0.8s;
+}
+.route-origin-halo {
+  opacity: 0;
+  animation: originHalo var(--dur-route) var(--ease-out) infinite;
+  animation-delay: 0.8s;
+}
+
+/* Skeleton sweep: a sheen layer riding a transform (compositor) —
+   never background-position, which repaints the block every frame. */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--bg-elevated) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: shimmerSlide var(--dur-shimmer) linear infinite;
+}
+
+/* Reduced motion: all non-essential motion off (Design System v1 §6) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-page,
+  .animate-rise,
+  .animate-fade-in,
+  .animate-crossfade,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-pop,
+  .animate-bar-in,
+  .seat-pop,
+  .route-line-draw,
+  .route-traveler,
+  .route-dest-ring,
+  .route-origin-halo,
+  .ambient-glow-a,
+  .ambient-glow-b,
+  .marquee-track,
+  .aurora,
+  .dust-a,
+  .dust-b,
+  .dust-c,
+  .dust-d,
+  .dust-a-field,
+  .dust-b-field,
+  .dust-c-field,
+  .dust-d-field,
+  .logo-shine::after,
+  .shimmer::after,
+  .reveal-sda,
+  .sda-drift,
+  .sda-drift-pattern {
+    animation: none !important;
+  }
+}
+
+/* Stagger delays */
+.delay-0 { animation-delay: 0ms; }
+.delay-50 { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* Date input dark mode */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
+
+:root[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator,
+:root[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* Select dark mode */
+select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Hide scrollbar for horizontal filter bars */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* RTL support */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* ——— Design v2: ambient depth ———
+   A low, professional glow behind everything: lapis light from the top,
+   a whisper of amber low on the page. BUTTER PASS LAW: the glow lives on
+   a fixed-position pseudo-element layer — composited ONCE and never
+   repainted. The previous form (background-image +
+   background-attachment: fixed on the shell) forced the browser to
+   repaint the whole viewport on every scroll frame — the #1 scroll-jank
+   suspect. background-attachment: fixed is BANNED in this codebase. */
+#root > div {
+  position: relative;
+  z-index: 0; /* stacking context, so the glow layer can sit at z-index: -1 */
+}
+#root > div::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0); /* its own composited layer: painted once, moved never */
+  background-image:
+    radial-gradient(1100px 550px at 15% -5%, rgba(46, 124, 246, 0.13), transparent 60%),
+    radial-gradient(900px 500px at 90% 108%, rgba(245, 181, 68, 0.05), transparent 60%),
+    radial-gradient(700px 380px at 85% -10%, rgba(46, 124, 246, 0.07), transparent 65%);
+}
+:root[data-theme="light"] #root > div::before {
+  background-image:
+    radial-gradient(1100px 550px at 15% -5%, rgba(11, 99, 229, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 90% 108%, rgba(245, 181, 68, 0.10), transparent 60%),
+    radial-gradient(700px 380px at 85% -10%, rgba(11, 99, 229, 0.05), transparent 65%);
+}
+
+/* Scroll-reveal: the design pass adds .is-in via IntersectionObserver.
+   Reduced-motion users and any missed observer get visible content. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Opt-in card depth */
+.card-lift {
+  transition: transform var(--dur-lift) var(--ease-expo), box-shadow var(--dur-lift) var(--ease-standard), border-color var(--dur-lift) var(--ease-standard);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  /* Butter Pass shadow discipline: ONE soft shadow, tightened to a
+     ~16px visible falloff (32px blur pulled in by the -16px spread),
+     plus a zero-blur ring (paints like a border, costs nothing). */
+  box-shadow: 0 12px 32px -16px var(--shadow-color), 0 0 0 1px var(--border-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card-lift { transition: none !important; }
+}
+
+/* One press answer (design5, 2026-11-05): every tappable card, pill
+   and row answers the finger at scale .98. It rides the independent
+   `scale` property, NOT `transform`: entrance animations (fadeRise's
+   filled final keyframe) and the card-lift hover both own `transform`
+   and silently swallow a transform-based press — cards shipped with
+   an active:scale that could never render. `scale` composes with
+   both and always lands. The transition list restates the shared
+   properties' timings so an element carrying .press beside
+   .card-lift or transition-all keeps one coherent motion. */
+.press {
+  transition:
+    transform var(--dur-lift) var(--ease-expo),
+    scale var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-lift) var(--ease-standard),
+    border-color var(--dur-lift) var(--ease-standard),
+    background-color var(--dur-lift) var(--ease-standard),
+    color var(--dur-hover) var(--ease-standard);
+}
+.press:active {
+  scale: 0.98;
+}
+
+/* Hero glow — the one place the glow is allowed to be strong (Design v2).
+   Layered lapis/amber radials at higher alpha than the ambient page glow,
+   masked so the light belongs to the hero band and melts into the page.
+   Pure background-image: no blur filters, no repaint cost. */
+.hero-glow {
+  background-image:
+    radial-gradient(900px 480px at 12% -10%, rgba(46, 124, 246, 0.22), transparent 62%),
+    radial-gradient(760px 420px at 88% 115%, rgba(245, 181, 68, 0.10), transparent 60%),
+    radial-gradient(620px 340px at 85% -12%, rgba(46, 124, 246, 0.12), transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, black 52%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 52%, transparent 98%);
+}
+:root[data-theme="light"] .hero-glow {
+  background-image:
+    radial-gradient(900px 480px at 12% -10%, rgba(11, 99, 229, 0.13), transparent 62%),
+    radial-gradient(760px 420px at 88% 115%, rgba(245, 181, 68, 0.14), transparent 60%),
+    radial-gradient(620px 340px at 85% -12%, rgba(11, 99, 229, 0.08), transparent 65%);
+}
+
+/* Hairline gradient divider between home sections — a breath of lapis
+   in the middle of a hairline, fading out at both edges. */
+.divider-glow {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 38%, var(--border-default)) 50%,
+    transparent
+  );
+}
+
+/* Arabic-script voice — Dari/Pashto set in Vazirmatn, the modern
+   Persian sans, instead of whatever fallback a device happens to ship
+   (owner catch, 2026-11-02: the device fallback looked cheap on his
+   phone). The Latin wordmark (.font-brand) keeps Sora in every
+   language, and display tracking is zeroed in RTL — letterspacing
+   cursive script is a typographic error. */
+.font-brand {
+  font-family: 'Sora', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+[dir="rtl"] body {
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+[dir="rtl"] .font-display:not(.font-brand) {
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+
+/* THE WORLD'S OWN VOICE (owner ruling 2026-11-28 14:24, final:
+   Estedad for the world's Dari/Pashto; pulled forward into the
+   Chrome + Identity wave on his 15:07 order). Scoped to the world
+   shell (.world-root on WorldLayout's root): inside «About
+   Afghanistan» the Arabic script sets in Estedad — self-hosted,
+   Pashto-complete (ټ ډ ړ ګ ښ څ ڼ ې ۍ all present in the served
+   woff2, measured 2026-11-28). Booking keeps Vazirmatn untouched;
+   the Latin wordmark keeps Sora in every language. */
+[dir="rtl"] .world-root {
+  font-family: 'Estedad', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+[dir="rtl"] .world-root .font-display:not(.font-brand) {
+  font-family: 'Estedad', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+
+/* RTL label rule (typography research 2026-11-04): Arabic-script letters
+   join, and letter-spacing breaks those joins — the CSS Text spec tells
+   authors to avoid it on cursive scripts, and the script has no capitals,
+   so an uppercase style has nothing to say in Dari/Pashto. Un-layered on
+   purpose: it must beat Tailwind's tracking/uppercase utilities, which
+   live in the utilities layer. LTR English keeps its eyebrow labels
+   exactly as designed; this rule is RTL-only. */
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
+}
+/* Detail T3 (2026-11-25): the named-class reset above misses
+   Tailwind's arbitrary tracking utilities (tracking-[0.22em] etc.),
+   whose generated class names carry the bracketed value — three
+   world kickers/headings escaped it and pulled joined Arabic
+   letters apart (measured 2.64px on the world-home kicker). Any
+   class attribute containing a tracking utility is zeroed in RTL. */
+[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: 0;
+}
+[dir="rtl"] .uppercase {
+  text-transform: none;
+}
+
+/* World cover-plate scrim — a SHARED token (detail C7, 2026-11-25).
+   The girih field behind plate text may run at decorative opacity
+   (0.30–0.40) only where text sits on this scrim: a soft plate-
+   coloured halo that fades the pattern out behind the glyphs. The
+   wave-2 cover fix (C8) proved the halo per-plate with an inline
+   style; as a class, every future plate inherits it by construction
+   and a plate without one is visibly unfinished. Girih behind text
+   WITHOUT a scrim stays at or below 0.07 opacity. */
+.world-scrim {
+  background: radial-gradient(ellipse at center, var(--bg-primary) 88%, transparent 100%);
+}
+
+/* ——— THE WORLD'S DESIGN TOKENS — the --w-* aliases + wt-* type
+   tokens (first cut as the Night Atlas, Redesign Build 1,
+   2026-11-27; the dress is now governed by redress-standard.md —
+   the Night Atlas identity standard is superseded).
+   Colour: the --w-* names are ALIASES of the existing Night Road
+   variables — one source of truth, two themes for free (the aliases
+   resolve against the themed variable at use time). Type: named
+   per-script tokens replace arbitrary text-[…] sizes on world
+   surfaces; each token carries BOTH scripts' metrics (Arabic gets
+   its own size/leading per §8b — line-height is exempt from the
+   8 px gap audit by law). Radius lives in the components as the
+   4-value scale only: 0 / rounded-lg (8) / rounded-2xl (16) /
+   rounded-full. Elevation: none — separation is hairline + tone. */
+:root {
+  --w-field: var(--bg-primary);
+  --w-plate: var(--bg-secondary);
+  --w-plate-2: var(--bg-tertiary);
+  --w-ink: var(--text-primary);
+  --w-body: var(--text-secondary);
+  --w-data: var(--text-tertiary);
+  /* Photo-credit grey (owner order 2026-11-28 15:39: the source
+     line under photos goes Apple-footnote quiet — a true neutral
+     grey, less blue than --w-data): Apple's own footnote greys,
+     #86868B on dark, #6E6E73 on light (override below). */
+  --w-photo-credit: #86868B;
+  --w-rule: var(--border-subtle);
+  --w-rule-strong: var(--border-default);
+  --w-lapis: var(--accent);
+  --w-lapis-deep: var(--accent-strong);
+  --w-amber: var(--route-glow);
+}
+:root[data-theme="light"] {
+  --w-photo-credit: #6E6E73;
+}
+
+/* ————————————————————————————————————————————————————————————————
+   MOTION + LUXURY BUILD (2026-11-29) — the world side rebuilt to
+   hidden_files/motion-research/00-THE-STANDARD.md (+ supplement
+   07's ADOPT deltas). Everything below is scoped to .world-root:
+   booking keeps its own tokens and chrome untouched.
+   ———————————————————————————————————————————————————————————————— */
+.world-root {
+  /* §1 — the one ease + the duration tokens. */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --w-dur-press: 120ms;
+  --w-dur-micro: 200ms;
+  --w-dur-reveal: 560ms;
+  --w-dur-page: 360ms;
+  --w-dur-scrim: 700ms;
+  /* §7 — Deep Lapis, Disciplined. The 3-rung lapis-tinted surface
+     ladder (OKLCH L steps ≈ +0.027, chroma ≈ 0.007 — sRGB
+     quantisation at this depth cannot hold 0.005 without hue
+     drift; measured values are in the build report): */
+  /* THE NAVY GROUND (owner order 2026-12-01 23:35 — «very very
+     very dark navy blue and this liquid»): the world ground is
+     now one deep navy, #050A14 — the same value the intro stage
+     and the liquid mark's surroundings use, so the mark floats
+     on the site's own ground and the intro dissolve has no
+     colour cut. The plate rungs below keep their neutral steps;
+     only the ground moved. */
+  /* DEEPENED (owner order 2026-12-02 02:10 — «make the
+     background more and more darker to focus on the object»):
+     the ground sinks to #020409, near-black navy — the intro
+     stage itself is now PURE BLACK #000000 (WorldIntro), and
+     this ground sits one invisible step (~2/255) above it so
+     the dissolve lands without a colour cut while content
+     pages keep a breath of navy rather than void black. */
+  --w-field: #020409;
+  /* BLACK-CHROME RUNGS (owner order 2026-12-02 03:10 — «the
+     whole website to look like the logo itself»): the plate
+     rungs were blue-grey neutrals (#121417 / #181A1D); they are
+     now TRUE neutrals (#0B0B0D / #101013) — the same
+     black-chrome family as the mark: near-black, no hue, depth
+     carried by the step and the hairline, never by a tint. */
+  --w-plate: #0B0B0D;
+  --w-plate-2: #101013;
+  /* Hairlines replace shadows: the dark hairline sits inside the
+     standard's 0.06–0.08 band. */
+  --w-rule: rgba(255, 255, 255, 0.07);
+  /* Everyday lapis (fills, buttons) pulled into the 0.14–0.17
+     chroma band: #356ECA = OKLCH L 0.549 · C 0.155 · H 259.6°,
+     white on it 4.96:1. Ceiling-chroma lapis (--w-lapis, the
+     #2E7CF6 alias) survives only as tiny links + the hero glow. */
+  --w-lapis-fill: #356ECA;
+  /* COLOR SYSTEMS (hourly research run 36, 2026-12-01): the
+     full-field rotation's dark band. Dark theme ground is
+     #020409 (near-black navy, deepened 2026-12-02 02:10; was
+     #050A14, the navy ground of 2026-12-01 23:35), so the night
+     field sinks to true black; light theme inverts to #0C0E11
+     (see the light override below). */
+  --w-sec-night: #000000;
+  /* The rotation's paper band in dark theme: one rung up from the
+     ground (--w-plate-2), so paper / night / ground read as three
+     distinct dark steps. Light theme uses --w-plate (see below). */
+  --w-sec-paper: var(--w-plate-2);
+  /* One shadow tier, overlays only. */
+  --w-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+
+  /* ——— BLACK-CHROME PROGRAM · WAVE 1 FOUNDATION (MASTER-SPEC §2) ———
+     Every --wc-* token is declared ONLY in this .world-root block,
+     with literal values: never on :root, never as an alias of a
+     booking token (Q6-CLOSURE §3.2). Custom properties set here exist
+     only inside the world subtree rooted at WorldLayout's
+     .world-root div, which booking pages never render — so this
+     theme cannot see, inherit into, or revalue the booking side.
+     These tokens are the pipes only: no surface consumes them yet
+     except where a later wave (or an exact-equivalent hairline)
+     re-points a primitive, so Wave 1 changes no rendered colour. */
+  /* §2.1 — ground, canvas, surfaces. */
+  --wc-void: #000000;
+  --wc-sunken: #020203;
+  --wc-card: #0D1115;
+  --wc-reading: #0C1013;
+  --wc-raised: #15171C;
+  --wc-hover: #1E212A;
+  --wc-mat: linear-gradient(180deg, #101116, #060608);
+  /* §2.2 — hairlines, borders, chrome edges. */
+  --wc-hairline: rgba(255,255,255,0.07);
+  --wc-hairline-strong: #252D33;
+  --wc-border-visible: #47525B;
+  --wc-crest: inset 0 1px 0 rgba(255,255,255,0.14);
+  --wc-crest-mark: rgba(255,255,255,0.5);
+  --wc-chrome-edge: linear-gradient(180deg, #F4F7F8, #BCC5CC 22%, #47525B 48%, #11171B 62%, #87939C 84%, #F4F7F8);
+  --wc-horizon: linear-gradient(178deg, #16181E 0%, #0B0C0F 48.5%, #000000 49%, #050608 51.5%, #0E1014 100%);
+  --wc-photo-edge: 1px solid rgba(255,255,255,0.10);
+  /* §2.3 — text ladder (body text is never pure white). */
+  --wc-text-1: #F2F3F5;
+  --wc-text-prose: #C6CDD2;
+  --wc-text-2: #B4B8BF;
+  --wc-text-3: #7C818A;
+  --wc-text-4: #62666D;
+  /* §2.4 — the amber glint (flat only, budget < 0.5% of a viewport). */
+  --wc-amber: #E8B45A;
+  /* §2.5 — radius: one consistent small scale, no other values. */
+  --wc-r-input: 10px;
+  --wc-r-card: 14px;
+  --wc-r-frame: 16px;
+  --wc-r-pill: 999px;
+}
+:root[data-theme="light"] .world-root {
+  --w-field: #F1F4F7;
+  --w-plate: #FBFEFF;
+  --w-plate-2: #E7EAED;
+  --w-rule: #D9DCE2;
+  --w-lapis-fill: #356ECA;
+  --w-sec-night: #0C0E11;
+  --w-sec-paper: var(--w-plate);
+  --w-shadow: 0 16px 40px -12px rgba(22, 24, 29, 0.25);
+}
+
+/* BLUE-LEAK AUDIT (council, 2026-12-02 03:10 — Teamily seat;
+   owner order: no blue effect in the world): inside the world,
+   text selection is neutral chrome — white field, black ink —
+   never the app's blue highlight, so selecting a story's text
+   cannot splash blue across the black-chrome surfaces. Scoped
+   to .world-root: the booking side keeps its own selection. */
+.world-root ::selection {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+/* ——— BLACK-CHROME PROGRAM · WAVE 1 CHROME KIT (MASTER-SPEC §3) ———
+   Five constructions carry the whole material language; every later
+   wave assembles components from these and invents no sixth. All
+   selectors are scoped under .world-root (Q6-CLOSURE §3.2): the kit
+   physically cannot apply on a booking surface. Blur-free by law:
+   zero filter, zero backdrop-filter, zero blurred shadows. Nothing
+   in Wave 1 renders these classes yet — they are the foundation the
+   shell/home/story waves connect to. */
+/* §3.1 — the chrome frame (hero elements ONLY: home hero photo
+   frame, the search control, one featured story frame per page). */
+.world-root .wc-chrome-frame {
+  border: 1px solid transparent;
+  border-radius: var(--wc-r-frame);
+  background:
+    linear-gradient(var(--wc-fill, #0A0A0C), var(--wc-fill, #0A0A0C)) padding-box,
+    var(--wc-chrome-edge) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -1px 0 rgba(0,0,0,0.7),
+    0 1px 0 rgba(0,0,0,0.9);
+}
+/* §3.2 — the quiet surface (ordinary cards and plates; no drop
+   shadow — hierarchy is the hairline + the grey ladder). */
+.world-root .wc-surface {
+  background: var(--wc-card);
+  border: 1px solid var(--wc-hairline-strong);
+  border-radius: var(--wc-r-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -1px 0 rgba(0,0,0,0.7);
+}
+/* The top-crest inset on its own (MASTER-SPEC §2.2 --wc-crest,
+   paired with its bottom occlusion line as specced there). */
+.world-root .wc-top-crest {
+  box-shadow:
+    var(--wc-crest),
+    inset 0 -1px 0 rgba(0,0,0,0.7);
+}
+/* §3.3 — the hairline (ordinary separation) and the specular
+   splitter (major home sections only — a chrome moment, used
+   sparingly; symmetric by construction, so RTL-safe). */
+.world-root .wc-hairline { border-top: 1px solid var(--wc-hairline); }
+.world-root .wc-splitter {
+  height: 1px; border: 0;
+  background: linear-gradient(90deg,
+    #000000 0%, #121419 15%, #687082 48%, #FFFFFF 50%,
+    #687082 52%, #121419 85%, #000000 100%);
+}
+/* §3.4 — the gasket photo mount (hero, featured, gallery and story
+   surfaces): the dead-black passe-partout strips the context so the
+   eye meets the photograph fresh; captions sit BELOW, never on the
+   image. On quiet cards the mount collapses to .wc-photo-edge. */
+.world-root .wc-gasket {
+  background: var(--wc-void);
+  padding: 8px;
+  border: 1px solid #1A1D24;
+  border-radius: var(--wc-r-frame);
+}
+@media (min-width: 1024px) {
+  .world-root .wc-gasket { padding: 12px; }
+}
+.world-root .wc-gasket img {
+  display: block; width: 100%;
+  border-radius: 4px;
+  outline: 1px solid rgba(255,255,255,0.10);
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 1px #000000;
+}
+/* The collapsed gasket: the photo's inner light edge alone, so a
+   dark photograph never dissolves into the ground (§2.2). */
+.world-root .wc-photo-edge {
+  outline: var(--wc-photo-edge);
+  outline-offset: -1px;
+}
+/* §3.5 — the sunken input (≥44px tall and ≥16px typed text are the
+   caller's contract — Charles mobile law; accent on focus only). */
+.world-root .wc-input {
+  background: var(--wc-sunken);
+  border: 1px solid var(--wc-hairline-strong);
+  border-radius: var(--wc-r-input);
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.9), inset 0 -1px 0 rgba(255,255,255,0.05);
+  color: var(--wc-text-1);
+}
+.world-root .wc-input::placeholder { color: var(--wc-text-3); }
+
+/* COLOR SYSTEMS — full-field section alternation (hourly research
+   run 36, 2026-12-01; sweep #2 brief item 1, Sugar Coated Cult L3;
+   sequel mechanisms sweep #14 L2). Each Sections-page group owns
+   one flat field in a fixed rotation (lapis / paper / night) using
+   the existing token set only — no new hue. Flat fields + a sparse
+   dot texture (the halftone echo) so flatness never feels empty.
+   Pure CSS, zero JS, zero images; no motion, so no reduced-motion
+   path is owed. The field sets its own ink/body tokens, so the
+   rows inside inherit readable colours without any per-row change;
+   the focus ring turns white on the dark fields (the override just
+   below the field blocks — lapis-on-lapis measured 1.08:1, white on
+   lapis 4.96:1; WCAG 2.4.13, run 44). */
+.w-secfield {
+  background-image: radial-gradient(circle at 1px 1px, var(--w-sec-dot) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.w-secfield-lapis {
+  --w-sec-dot: rgba(255, 255, 255, 0.04);
+  --w-lapis: #ffffff;
+  background-color: var(--w-lapis-fill);
+  --w-ink: #ffffff;
+  /* The hook line is pure white too: rgba(255,255,255,0.92) measured
+     4.47:1 on this fill — under AA — so no translucency on text here. */
+  --w-body: #ffffff;
+  /* Metadata is solid white here, not translucent: 0.78 alpha
+     measured 3.69:1 on this fill — under AA for small text — while
+     #ffffff measures 4.96:1 (WCAG 1.4.3, run 44). Hierarchy is kept
+     by wt-data's size + 600 weight, not by translucency. */
+  --w-data: #ffffff;
+}
+.w-secfield-paper {
+  --w-sec-dot: color-mix(in srgb, var(--w-ink) 6%, transparent);
+  background-color: var(--w-sec-paper);
+}
+.w-secfield-night {
+  --w-sec-dot: rgba(255, 255, 255, 0.04);
+  --w-lapis: #ffffff;
+  background-color: var(--w-sec-night);
+  --w-ink: #ffffff;
+  --w-body: rgba(255, 255, 255, 0.88);
+  --w-data: rgba(255, 255, 255, 0.72);
+}
+
+/* The focus ring on the dark fields (WCAG 2.4.13, run 44): the
+   global ring is 2px solid var(--accent) — lapis on the lapis field
+   measures 1.08:1 light / 1.26:1 dark, so a keyboard user tabbing
+   across a lapis section cannot see where they are. White on lapis
+   is 4.96:1, white on night 19.33:1. Scoped to the two dark fields
+   ONLY — the audited accent ring stands everywhere else. */
+.w-secfield-lapis :focus-visible,
+.w-secfield-night :focus-visible { outline-color: #ffffff; }
+
+/* §2 — the universal reveal, world recipe: 24px rise, 560ms,
+   --ease-lux (the Reveal component's world branch drives .is-in
+   via IO threshold 0.15 / rootMargin −10% and never takes the
+   SDA path; content is visible without JS because .reveal's
+   hidden state is only ever applied by the component's class —
+   no-JS and prerendered HTML paint the content, the component
+   hides-then-reveals only after mount). */
+.world-root .reveal {
+  transform: translateY(24px);
+  transition:
+    opacity var(--w-dur-reveal) var(--ease-lux),
+    transform var(--w-dur-reveal) var(--ease-lux);
+}
+.world-root .reveal.is-in { opacity: 1; transform: none; }
+
+/* §3 — tap & hover physics. Press: scale(0.97) on the independent
+   `scale` property (the house pattern — entrance transforms can
+   never swallow it), 120ms. Hover: in 200ms / out 150ms — the
+   :hover rule's longer duration governs the entrance, the base
+   rule's shorter one the exit. */
+.w-press {
+  transition: scale var(--w-dur-press) var(--ease-lux);
+}
+.w-press:active { scale: 0.97; }
+.w-card-fx {
+  transition: transform 150ms var(--ease-lux);
+}
+.w-card-fx:hover {
+  transform: translateY(-4px);
+  transition-duration: var(--w-dur-micro);
+}
+.w-card-fx:active {
+  transform: scale(0.97);
+  transition-duration: var(--w-dur-press);
+}
+/* Image zoom ceiling 1.05, same in/out discipline. */
+.w-zoom img {
+  transition: transform 150ms var(--ease-lux);
+}
+.w-zoom:hover img {
+  transform: scale(1.05);
+  transition-duration: var(--w-dur-micro);
+}
+/* Colour-state transitions on world controls (replaces Tailwind's
+   default-ease transition-colors inside the world). */
+.w-fx {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-lux);
+}
+.w-fx:hover { transition-duration: var(--w-dur-micro); }
+
+/* §6 — image load: a 20px-blurred underlay of the same frame
+   (static filter, never animated) under a fixed aspect box; the
+   sharp image crossfades in on load, opacity only, 420ms. */
+.w-img { position: relative; display: block; overflow: hidden; }
+.w-img .w-img-lqip {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  filter: blur(20px);
+  transform: scale(1.08);
+}
+.w-img img.w-img-main {
+  position: relative;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-lux);
+}
+.w-img img.w-img-main.is-loaded { opacity: 1; }
+
+/* §4 — intro choreography on the home hero (runs only while
+   <html> carries .w-intro-on, set by WorldLayout before first
+   paint on a first-in-session home landing; WorldIntro removes
+   it when the veil is gone). */
+@keyframes wHeroBreath {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes wRiseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wChromeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html.w-intro-on .w-hero-breath {
+  animation: wHeroBreath 900ms var(--ease-lux) both;
+}
+html.w-intro-on .w-hero-title {
+  animation: wRiseIn 500ms var(--ease-lux) 360ms both;
+}
+html.w-intro-on .w-hero-sub {
+  animation: wRiseIn 500ms var(--ease-lux) 480ms both;
+}
+html.w-intro-on .world-root > header,
+html.w-intro-on .world-root > nav {
+  animation: wChromeIn var(--w-dur-page) var(--ease-lux) 800ms both;
+}
+/* §4 exit alignment (smooth liquid exit, owner order 2026-12-01
+   21:51): WorldIntro adds html.w-intro-exit the moment the
+   dissolve begins, RESTARTING this choreography on the exit's
+   own clock. Without it the hero would settle behind the
+   still-opaque veil — the base rules are keyed to first paint,
+   but the exit is readiness-gated and can start a second or
+   more later — and the dissolve would reveal a hero already at
+   rest. The delays land the settle inside the ~950ms dissolve:
+   breath runs 900ms, title +150ms, sub +360ms, chrome +560ms
+   (every number on the §1 ladder). Same specificity as the
+   w-intro-on rules and later in the file, so these win while
+   both classes are on; WorldIntro removes both classes when
+   the veil is gone. */
+html.w-intro-exit .w-hero-breath {
+  animation: wHeroBreath 900ms var(--ease-lux) both;
+}
+html.w-intro-exit .w-hero-title {
+  animation: wRiseIn 500ms var(--ease-lux) 150ms both;
+}
+html.w-intro-exit .w-hero-sub {
+  animation: wRiseIn 500ms var(--ease-lux) 360ms both;
+}
+html.w-intro-exit .world-root > header,
+html.w-intro-exit .world-root > nav {
+  animation: wChromeIn var(--w-dur-page) var(--ease-lux) 560ms both;
+}
+
+/* §5 — the ONE pinned scene: the home hero's Layered Photo Stack.
+   Over the first ~360px of scroll (≈40vh) the top photo lifts
+   away — transform only, scroll-driven, compositor-run — and the
+   layer beneath is revealed. No SDA → the stack rests as a plain
+   hero; .calm rests it too. Nowhere else in the world. */
+@keyframes wStackLift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-101%); }
+}
+@supports (animation-timeline: scroll()) {
+  html:not(.calm) .w-stack-top {
+    animation: wStackLift var(--ease-lux) both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 360px;
+  }
+}
+.calm .w-stack-top { animation: none; }
+
+/* §9 — the bottom bar's travelling indicator: FLIP-driven from
+   WorldLayout (measured offsets written to --ind-x / --ind-w on
+   the nav), 420ms on the one ease. Logical measurement means RTL
+   mirrors for free. */
+.w-bar-indicator {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--w-lapis);
+  transform: translateX(var(--ind-x, 0px));
+  width: var(--ind-w, 18px);
+  transition:
+    transform 420ms var(--ease-lux),
+    width 420ms var(--ease-lux);
+  pointer-events: none;
+}
+
+/* §9 — the header shrinks on scroll (WorldLayout toggles
+   .is-shrunk past 40px). A height transition on this one chrome
+   element; keyframes never animate height anywhere (§10). */
+.world-root > header .w-bar-row {
+  transition: height var(--w-dur-micro) var(--ease-lux);
+}
+.world-root > header.is-shrunk .w-bar-row { height: 2.75rem; }
+/* RE-DRESS BUILD 1 (redress-standard §3): display weight caps at
+   600 and the home/section H1 at ≤40px — hierarchy by size once,
+   then by grey. The wordmark shares the bar at body size (16px),
+   the biggest thing in the bar by its mark, not by shouting. */
+.wt-wordmark { font-size: 16px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+[dir="rtl"] .wt-wordmark { font-size: 16px; line-height: 1.55; letter-spacing: 0; }
+/* Small-phone step (chrome council hard limit, 2026-11-28: the
+   whole header fits at 360px with the wordmark printing whole):
+   below 400px the wordmark steps down so the brand and the three
+   framed controls share the row without truncation. */
+@media (max-width: 379px) {
+  .wt-wordmark { font-size: 13.5px; }
+  [dir="rtl"] .wt-wordmark { font-size: 13.5px; }
+}
+/* MOTION + LUXURY §8: the ladder runs 56 → 36 → 22 → 16.5 via
+   clamp — display reaches 56px on wide screens and steps down to
+   the re-dress's 36px floor on phones. */
+.wt-display { font-size: clamp(36px, 2rem + 2.2vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+[dir="rtl"] .wt-display { line-height: 1.40; letter-spacing: 0; }
+.wt-h1 { font-size: clamp(28px, 1.55rem + 1.6vw, 36px); line-height: 1.10; font-weight: 600; letter-spacing: -0.01em; }
+[dir="rtl"] .wt-h1 { line-height: 1.45; letter-spacing: 0; }
+/* RE-DRESS BUILD 3 (§3): the place-name size — a province NAME on its
+   own page is the one big-type moment, 44px once (§3 allows 44–48px
+   for exactly this slot; UNESCO WHC place pages are the model). */
+.wt-h1-place { font-size: 44px; line-height: 1.08; font-weight: 600; letter-spacing: -0.01em; }
+[dir="rtl"] .wt-h1-place { line-height: 1.40; letter-spacing: 0; }
+.wt-h2 { font-size: 22px; line-height: 1.15; font-weight: 600; }
+[dir="rtl"] .wt-h2 { font-size: 24px; line-height: 1.50; }
+.wt-h3 { font-size: 19px; line-height: 1.25; font-weight: 600; }
+[dir="rtl"] .wt-h3 { font-size: 20px; line-height: 1.55; }
+.wt-card { font-size: 16px; line-height: 1.30; font-weight: 600; }
+[dir="rtl"] .wt-card { font-size: 17px; line-height: 1.60; }
+.wt-lead { font-size: 18px; line-height: 1.55; font-weight: 400; }
+[dir="rtl"] .wt-lead { line-height: 1.95; }
+.wt-body { font-size: 16px; line-height: 1.60; font-weight: 400; }
+/* MOTION + LUXURY §8: FA/PS body leading is 1.95–2.05 (Arabic
+   script needs the headroom) — EN stays 1.55–1.75. */
+[dir="rtl"] .wt-body { line-height: 1.95; }
+.wt-small { font-size: 14px; line-height: 1.50; font-weight: 400; }
+[dir="rtl"] .wt-small { line-height: 1.85; }
+/* The bottom bar's label register (chrome council spec, owner
+   orders 2026-11-28 15:01–15:03): 11px medium — registered as a
+   class so WorldLayout carries no arbitrary text sizes. */
+.wt-bar { font-size: 11px; line-height: 1.3; font-weight: 500; }
+.wt-data { font-size: 12.5px; line-height: 1.45; font-weight: 600; }
+[dir="rtl"] .wt-data { font-size: 13px; line-height: 1.60; }
+/* RE-DRESS BUILD 2 (§3): credits join the data register — small grey
+   text is ONE size (the wt-data size), weight 400, so a first screen
+   never spends two of its four sizes on the same grey text. */
+.wt-credit { font-size: 12.5px; line-height: 1.45; font-weight: 400; }
+[dir="rtl"] .wt-credit { font-size: 13px; line-height: 1.60; }
+/* The photo-credit line (owner order 2026-11-28 15:39): ALWAYS
+   English, very small, quiet neutral grey — Apple's policy-line
+   treatment — so the source sits under a photo without occupying
+   the page. One register in every language (the text is Latin by
+   law, so no RTL size step). Full credits live on the Credits
+   page and the gallery detail view; this line is the short form. */
+.wt-photo-credit { font-size: 10.5px; line-height: 1.4; font-weight: 400; color: var(--w-photo-credit); }
+.wt-micro { font-size: 11px; line-height: 1.30; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+[dir="rtl"] .wt-micro { font-size: 13px; line-height: 1.60; font-weight: 600; letter-spacing: 0; text-transform: none; }
+/* The atlas tile's fixed-height hook box (§5.1): exactly two lines
+   at the script's own leading, so ruled rows align across the grid. */
+.wt-hookbox { height: 3em; overflow: hidden; }
+[dir="rtl"] .wt-hookbox { height: 3.7em; }
+
+/* RTL reading leading + small-type floor (typography research
+   2026-11-04 §3B+§3C): Arabic-script body needs 1.6 leading for its
+   tall glyphs (dots, hamzas, descenders), and small meta type needs a
+   14px floor so Dari/Pashto readers never meet 12–13px Arabic. Both
+   RTL-only, so English keeps its designed scale; headings untouched.
+   Un-layered on purpose: it must beat the utilities-layer
+   .text-body/.text-footnote/.text-caption and the base body leading. */
+[dir="rtl"] body,
+[dir="rtl"] .text-body {
+  line-height: 1.6;
+}
+[dir="rtl"] .text-footnote,
+[dir="rtl"] .text-caption {
+  font-size: 14px;
+}
+
+/* The route hairline — the Route Line told as a divider: lapis at the
+   origin end deepening to deep lapis, transparent at both edges.
+   Static background-image (zero repaint). Shell use: footer top edge.
+   Not a motion utility. BIG CHANGE WAVE A2 (2026-11-28): the amber
+   stop is deleted — amber survives only as the route-line glow
+   inside booking result cards. */
+.route-hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 55%, transparent) 30%,
+    color-mix(in srgb, var(--accent-strong) 45%, transparent) 72%,
+    transparent
+  );
+}
+
+/* ————————————————————————————————————————————————————————————————
+   BUTTER PASS (Motion & Experience charter §11)
+   The laws: nothing expensive repaints while scrolling; motion is
+   tied to scroll position where the engine allows it; every
+   enhancement degrades to calm, fully-visible static content.
+   ———————————————————————————————————————————————————————————————— */
+
+/* Backdrop discipline: a fixed/sticky element's backdrop changes EVERY
+   scroll frame, so a live blur there is a per-frame GPU tax weak phones
+   pay first. Below the md breakpoint (Tailwind md = 768px) all glass
+   goes near-opaque solid — visually a breath apart, computationally a
+   world apart. Desktop keeps the glass: bigger GPUs, and the header is
+   the only large blur left there. Unlayered on purpose: it must beat
+   the layered .glass / .glass-panel definitions. */
+@media (max-width: 1023px) {
+  .glass,
+  .glass-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--bg-secondary);
+  }
+  /* Exception, scoped + measured: the two chrome strips sample for
+     real (blur 14px + saturate) — that sampling is the reflection. */
+  .glass-chrome {
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    background-color: var(--glass-chrome-bg);
+  }
+}
+
+/* Content skipping: the browser may skip layout + paint of below-fold
+   sections until they near the viewport. NEVER on the hero or anything
+   above the fold. The intrinsic-size estimate only pre-sizes the first
+   render (`auto` remembers the real size afterwards), so the scrollbar
+   doesn't jump once a section has been seen. */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+.cv-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1600px;
+}
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+}
+
+/* ——— Harvest wave (2026-11-03 GitHub learning research) ———
+   Tilt-in: cards rise with a whisper of perspective as they enter
+   (the owner's 3D-style ask, in the calm dialect: rotateX 7deg,
+   travel 12px, compositor-only, SDA view() timeline, base state
+   fully visible so no-SDA engines simply show the content, and
+   reduced-motion never sees it). */
+@keyframes tiltIn {
+  from { opacity: 0; transform: perspective(900px) rotateX(7deg) translateY(12px); }
+  to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tilt-in {
+      animation: tiltIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+/* ——— Step scenes (How It Works, looping micro-animations) ———
+   Four tiny SVG scenes replace the static step icons (owner's
+   wish). Transform/opacity/dashoffset only; loops are calm;
+   everything freezes off-screen (.anim-offscreen, toggled by
+   HomePage's observer) and under reduced motion. */
+.anim-march { animation: marchAnts 1.6s linear infinite; }
+@keyframes marchAnts { to { stroke-dashoffset: -24; } }
+.anim-bob { animation: pinBob 2.8s ease-in-out infinite; }
+@keyframes pinBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+.anim-road { animation: roadMove 0.9s linear infinite; }
+@keyframes roadMove { to { stroke-dashoffset: -24; } }
+.anim-bus-bob { animation: busBob 1.8s ease-in-out infinite; }
+@keyframes busBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+.anim-wheel { transform-box: fill-box; transform-origin: center; animation: wheelSpin 0.9s linear infinite; }
+@keyframes wheelSpin { to { transform: rotate(360deg); } }
+.anim-seat { animation: seatPick 4s ease-in-out infinite; }
+@keyframes seatPick {
+  0%, 100% { opacity: 0; }
+  14%, 68% { opacity: 0.55; }
+  82% { opacity: 0; }
+}
+.anim-seat-chosen { transform-box: fill-box; transform-origin: center; animation: seatChosen 4s ease-in-out infinite; }
+@keyframes seatChosen {
+  0%, 26% { opacity: 0; transform: scale(1); }
+  42%, 78% { opacity: 0.92; transform: scale(1.12); }
+  92%, 100% { opacity: 0; transform: scale(1); }
+}
+.anim-qr { animation: qrIn 4s ease-in-out infinite; }
+@keyframes qrIn {
+  0%, 12% { opacity: 0; }
+  30%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.anim-check { animation: qrIn 4s ease-in-out infinite; }
+.anim-check-path { stroke-dasharray: 24; animation: checkDraw 4s ease-in-out infinite; }
+@keyframes checkDraw {
+  0%, 34% { stroke-dashoffset: 24; }
+  58%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 24; }
+}
+.anim-shine { animation: shineSweep 4s ease-in-out infinite; }
+@keyframes shineSweep {
+  0%, 62% { transform: translateX(0) rotate(14deg); opacity: 0; }
+  70% { opacity: 1; }
+  86%, 100% { transform: translateX(150px) rotate(14deg); opacity: 0; }
+}
+.anim-offscreen .anim-scene * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-scene * { animation: none !important; }
+  .anim-scene .anim-pulse { display: none; }
+  .road-light { display: none; }
+}
+[dir="rtl"] .road-svg { transform: scaleX(-1); }
+
+
+/* Border beam, third form (owner screenshot, 2026-11-03): the
+   conic-disc + mask ring leaked a stray light ray outside the
+   card on the owner's phone — masks and the standalone
+   `translate` property are not reliable enough across Android
+   browsers. Final answer: draw the light AS border geometry.
+   An SVG rect traced exactly on the card's border (same radius),
+   with a short amber dash travelling it via stroke-dashoffset.
+   The light cannot leave the border, because it IS the border —
+   corners are the rect's own corners. The dashoffset animation
+   repaints only the 1.5px stroke. Pauses off-screen (HomePage
+   toggles .beam-offscreen on the form); gone under reduced
+   motion. */
+.beam-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.beam-rect, .beam-rect-glow {
+  fill: none;
+  width: calc(100% - 1.5px);
+  height: calc(100% - 1.5px);
+  stroke-linecap: round;
+  animation: beamTravelSvg 7s linear infinite;
+}
+.beam-rect {
+  stroke: var(--route-glow);
+  stroke-width: 1.5;
+  stroke-dasharray: 11 89;
+}
+.beam-rect-glow {
+  stroke: rgba(245, 181, 68, 0.28);
+  stroke-width: 3.5;
+  stroke-dasharray: 17 83;
+  animation-name: beamTravelSvgGlow;
+}
+@keyframes beamTravelSvg {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@keyframes beamTravelSvgGlow {
+  from { stroke-dashoffset: 3; }
+  to { stroke-dashoffset: -97; }
+}
+.beam-offscreen .beam-rect, .beam-offscreen .beam-rect-glow {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam-svg { display: none; }
+}
+
+/* Primary-button sheen: a light sweep across the deep lapis on
+   hover/press — the button feels machined, not flat. Transform
+   only; invisible at rest; gone under reduced motion. */
+.btn-primary, .btn-accent {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after, .btn-accent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-160%) skewX(-12deg);
+  pointer-events: none;
+}
+.btn-primary:hover::after, .btn-accent:hover::after,
+.btn-primary:active::after, .btn-accent:active::after {
+  transform: translateX(240%) skewX(-12deg);
+  transition: transform 0.7s var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after, .btn-accent::after { display: none; }
+}
+
+/* ——— Scroll-driven motion (CSS SDA) ———
+   The "scrolling through a video" feeling: the animation's progress IS
+   the scroll position, run on the compositor, 0 KB of JS. Laws:
+   - Progressive enhancement ONLY, behind @supports. The base state of
+     every class here is fully VISIBLE — an engine without SDA simply
+     shows calm static content. Never hide content in a base rule and
+     wait for a timeline to rescue it.
+   - prefers-reduced-motion: the whole block is gated on no-preference,
+     and both classes sit in the reduced-motion opt-out list as well.
+   - Transform/opacity only, travel capped ~12px, no rotation, no zoom. */
+
+/* Reveal variant — swapped in by the Reveal component when SDA is
+   supported (the IntersectionObserver path stays the fallback). */
+.reveal-sda { /* base: visible by design — see laws above */ }
+
+@keyframes revealRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroDrift {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(8px); }
+}
+
+@keyframes ambientParallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(-56px); }
+}
+
+@keyframes patternDrift {
+  from { transform: translateY(-18px); }
+  to { transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-sda {
+      animation: revealRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Timelines bind with scroll(root), never bare scroll(): bare
+       scroll() binds the NEAREST ancestor scroller, and the hero
+       section's overflow-hidden makes IT a (never-scrolling) scroller
+       — the hero drift sat frozen at its first frame until this was
+       caught by probe on 2026-11-02. Root always means the page. */
+    /* Hero glow band parallax: 12px of drift across the first ~720px
+       of scroll — the light sinks a breath as the hero leaves. */
+    .sda-drift {
+      animation: heroDrift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 720px;
+    }
+    /* Ambient sky parallax (owner order, 2026-11-02): the fixed glow
+       layer migrates up a whisper across the whole page, so the
+       background itself has depth while going down. Transform on the
+       composited wrapper only; the breathing spans are untouched. */
+    .ambient-glow {
+      animation: ambientParallax linear both;
+      animation-timeline: scroll(root);
+    }
+    /* Hero girih parallax: the pattern lags the scroll by 36px across
+       the hero's exit — texture at a different depth than the words.
+       The wrapper is oversized (-inset-10) so the travel never
+       exposes an edge. */
+    .sda-drift-pattern {
+      animation: patternDrift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 720px;
+    }
+    /* Dust parallax: the two mote fields travel at different speeds
+       (-40px vs -102px across the page), so scrolling separates the
+       layers — depth you can see move. */
+    .dust-a {
+      animation: dustScrollA linear both;
+      animation-timeline: scroll(root);
+    }
+    .dust-b {
+      animation: dustScrollB linear both;
+      animation-timeline: scroll(root);
+    }
+    .dust-c {
+      animation: dustScrollC linear both;
+      animation-timeline: scroll(root);
+    }
+    .dust-d {
+      animation: dustScrollD linear both;
+      animation-timeline: scroll(root);
+    }
+    /* Logo light: a gleam that travels through the R while the page
+       scrolls — masked by the mark's own alpha, so the light exists
+       only inside the metal of the letter, never on the air around
+       it. One slow pass across the full page scroll. */
+    .logo-shine::after {
+      animation: logoShine linear both;
+      animation-timeline: scroll(root);
+    }
+    [dir="rtl"] .logo-shine::after {
+      animation-name: logoShineRtl;
+    }
+  }
+}
+
+/* Phone diet (owner: "very laggy" on his phone, 2026-11-02). Two
+   dust fields retire on small screens, the aurora stops panning,
+   the fields' own time-drift pauses, and the chrome blur drops to
+   12px/150%: blur over moving content is the priciest paint on a
+   phone GPU. The wind and the parallax remain — the sky stays
+   alive at a fraction of the compositing cost. */
+@media (max-width: 767px) {
+  .dust-c,
+  .dust-d {
+    display: none;
+  }
+  .aurora {
+    animation: none;
+  }
+  .dust-a-field,
+  .dust-b-field {
+    animation: none;
+  }
+  .glass-chrome {
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+  }
+}
+
+/* ——— Smoothness law (owner's phone at 15–20 FPS, 2026-11-03) ———
+   While the user is scrolling, every PAINT animation freezes
+   (App toggles .is-scrolling on <html>, released ~160ms after
+   the last scroll event). Only compositor transforms — dust,
+   marquee, reveals, view-timeline motion — keep moving during
+   a scroll, so a scroll is pure layer compositing even on the
+   weakest phone. Beauty resumes the moment the scroll rests. */
+.is-scrolling .beam-rect,
+.is-scrolling .beam-rect-glow,
+.is-scrolling .anim-scene *,
+.is-scrolling .shimmer::after,
+.is-scrolling .road-light-dot {
+  animation-play-state: paused !important;
+}
+
+/* F3 (elite audit, Session 2): off-screen city scenes rest. The shared
+   sceneGate observer adds .scene-off to a scene root when it leaves ±1
+   viewport; the loops pause on the same switch as .is-scrolling above
+   and wake the moment the scene approaches. Visible scenes are untouched
+   — the calm tier's living loops stay alive where they can be seen. */
+.anim-scene.scene-off * {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .card {
+    box-shadow: inset 0 1px 0 rgba(140, 180, 255, 0.09);
+  }
+}
+
+/* Motion paths (smoothness conversion, 2026-11-03): the road
+   light and the search pulse ride CSS offset-path — composited
+   like a transform, pausable, and SMIL-free (SMIL is not
+   GPU-composited and ignores every pause switch we own). */
+.road-light {
+  offset-path: path("M0,78 C300,58 620,96 1200,64");
+  animation: roadTravel 11s linear infinite;
+}
+@keyframes roadTravel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.anim-pulse {
+  offset-path: path("M14,50 C40,28 80,28 106,50");
+  animation: pulseTravel 2.8s linear infinite;
+}
+@keyframes pulseTravel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.is-scrolling .road-light,
+.is-scrolling .anim-pulse {
+  animation-play-state: paused !important;
+}
+
+/* One blurred surface per phone viewport (smoothness budget):
+   the header keeps its 10px sampling glass; the bottom bar —
+   the larger strip — goes solid on phones. */
+@media (max-width: 1023px) {
+  .glass-nav-bottom {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--bg-secondary);
+  }
+  /* Dust diet (2026-11-04): two of the four fixed star layers retire
+     on phones and tablets — half the full-screen compositing cost,
+     the sky still breathes with the two that remain. */
+  .dust-c-vel,
+  .dust-d-vel {
+    display: none;
+  }
+}
+
+/* Calm tier (smoothness budget): slow networks (2G/3G/Save-Data)
+   and low-power hardware get the same site, stilled — no blur,
+   no travelling light, no loops. App adds .calm to <html> from
+   navigator signals. Stillness is the premium mode there. */
+/* The reading road (route guides, bible §11): a thin line at the
+   page's edge that fills as you read, amber light at its head.
+   Scroll-driven transform only, desktop only, progressive
+   enhancement — without SDA support the rail simply isn't there,
+   and in the calm tier it stays still by staying absent. The fill
+   is scaleY on a pre-painted track; the light travels the full
+   viewport height on the same scroll(root) timeline, so head and
+   fill can never disagree. */
+.reading-road { display: none; }
+.calm .reading-road { display: none !important; }
+@keyframes roadFill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes roadLight {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100dvh - 7px)); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .reading-road {
+      display: block;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      z-index: 40;
+      pointer-events: none;
+    }
+    [dir="rtl"] .reading-road {
+      left: auto;
+      right: 0;
+    }
+    .reading-road-track {
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+    .reading-road-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--accent), var(--route-glow));
+      transform-origin: top center;
+      transform: scaleY(0);
+      animation: roadFill linear both;
+      animation-timeline: scroll(root);
+    }
+    .reading-road-light {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      border-radius: 9999px;
+      background: #F5B544;
+      box-shadow: 0 0 8px rgba(245, 181, 68, 0.8);
+      animation: roadLight linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.calm .beam-svg,
+.calm .road-light { display: none; }
+/* Two-tier calm (2026-11-04, owner's twin orders: "never lag" AND
+   "everything alive"): .calm is now the LITE tier — it removes the
+   expensive things (blur, paint animations, dust layers, glow
+   washes) but the city's living loops stay alive, because they are
+   transform/opacity and ride the compositor for free. Only the
+   .still tier — truly struggling devices, measured live — rests
+   the loops too. */
+.still .anim-scene * { animation: none !important; }
+.still .marquee-track { animation: none; }
+.calm .aurora,
+.calm .dust-a-field,
+.calm .dust-b-field { animation: none !important; }
+/* Calm means still, everywhere: the star layers leave the paint
+   tree entirely and every glass surface goes solid, at any width. */
+.calm .dust-a-vel,
+.calm .dust-b-vel,
+.calm .dust-c-vel,
+.calm .dust-d-vel { display: none; }
+.calm .glass-chrome,
+.calm .glass,
+.calm .glass-panel {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: var(--bg-secondary);
+}
+
+/* F2 (elite audit, Session 2): the calm/still kill-list is complete by
+   construction. The old list named only .glass* classes, so the Tailwind
+   backdrop-blur utilities — hero badge, quick-route chips, company icon
+   buttons — kept sampling blur over the moving dust field in the calm
+   tier. In calm/still every backdrop-filter dies; the chips keep their
+   translucent backgrounds (75%-opaque glass-bg, white/20, black/60 all
+   stay legible without blur — the cost killed here is the per-frame
+   re-sampling, not the translucency). The attribute selector means a
+   future chip can never leak again. */
+.calm [class*="backdrop-blur"],
+.still [class*="backdrop-blur"] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ——— Scroll-life (owner order 2026-11-04: "look how smooth and
+   animated that is") ———
+   The hero answers the scroll: the copy drifts up and dims as it
+   leaves, the search sheet follows a breath later — the typography
+   choreography of the great product sites, in pure CSS scroll-
+   driven transforms on the compositor. No JS, no cost at rest;
+   absent without SDA support, in the calm/still tiers (html.calm
+   gates it), and for reduced-motion readers. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.calm) .hero-copy {
+      animation: heroCopyDrift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 560px;
+    }
+    html:not(.calm) .hero-sheet {
+      animation: heroSheetDrift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 560px;
+    }
+  }
+}
+@keyframes heroCopyDrift {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-30px); opacity: 0.15; }
+}
+@keyframes heroSheetDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+/* ——— Spotlight cards (library-study expansion, owner order
+   2026-11-04: Uilora / Forge UI / Uiverse) ———
+   A pool of lapis light follows the cursor across a card, the
+   signature hover of the premium component libraries. Desktop
+   pointers only, one delegated listener writes two CSS vars,
+   the glow itself is a static radial painted on a pseudo layer —
+   no per-frame JS, no cost on touch, gone entirely in calm. */
+@media (hover: hover) and (min-width: 1024px) {
+  .spot { position: relative; }
+  .spot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(46, 124, 246, 0.13), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .spot:hover::after { opacity: 1; }
+}
+.calm .spot::after { display: none; }
+
+/* ——— Living city plates (owner order 2026-11-04) ———
+   Every landmark plate carries one signature loop plus the family
+   road-traveller. Transform + opacity only (the wing flap is a
+   scaleY, the traveller rides offset-path like the hero's road
+   light). The plates' <svg> carries .anim-scene, so the standing
+   law applies untouched: .is-scrolling pauses every loop below,
+   .still removes them, and reduced motion stills them too. The
+   flocks' base transforms park them off-plate, so a stilled plate
+   shows no strays; the traveller is display:none when stilled
+   because offset-path would otherwise park it at the path start. */
+.sc-tw { animation: scTwinkle 3.6s ease-in-out infinite alternate; }
+.sc-tw2 { animation-delay: -1.8s; }
+@keyframes scTwinkle { from { opacity: 0.15; } to { opacity: 0.7; } }
+.sc-beacon { animation: scBeacon 2.8s ease-in-out infinite; }
+@keyframes scBeacon { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+.sc-glint { animation: scGlint 7s ease-in-out infinite; }
+@keyframes scGlint { 0%, 58%, 100% { opacity: 0; } 74% { opacity: 0.3; } 88% { opacity: 0.04; } }
+.sc-traveler {
+  offset-path: path("M0,90 C120,86 260,92 400,88");
+  animation: scTravel 9s linear infinite;
+}
+@keyframes scTravel {
+  0% { offset-distance: 0%; opacity: 0; }
+  7% { opacity: 1; }
+  93% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.sc-flock-a { animation: scFlyA 8s linear infinite; }
+.sc-flock-b { animation: scFlyB 8s linear infinite; animation-delay: -3.2s; }
+.sc-flock-c { animation: scFlyC 8s linear infinite; animation-delay: -5.6s; }
+@keyframes scFlyA { from { transform: translate(-46px, 20px); } to { transform: translate(446px, 8px); } }
+@keyframes scFlyB { from { transform: translate(446px, 30px); } to { transform: translate(-46px, 22px); } }
+@keyframes scFlyC { from { transform: translate(-40px, 38px); } to { transform: translate(440px, 30px); } }
+.sc-bob { animation: scBob 1.6s ease-in-out infinite alternate; }
+.sc-bob2 { animation-duration: 2s; animation-direction: alternate-reverse; }
+@keyframes scBob { from { transform: translateY(-1.6px); } to { transform: translateY(1.6px); } }
+.sc-flap {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: scFlap 0.7s ease-in-out infinite alternate;
+}
+@keyframes scFlap { from { transform: scaleY(1); } to { transform: scaleY(0.45); } }
+.sc-drift { animation: scDrift 13s ease-in-out infinite alternate; }
+@keyframes scDrift { from { transform: translateX(-14px); } to { transform: translateX(18px); } }
+.sc-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: scSway 6s ease-in-out infinite alternate;
+}
+@keyframes scSway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.3deg); } }
+.still .sc-traveler { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-scene * { animation: none !important; }
+  .sc-traveler { display: none; }
+}
+
+/* ——— The Night Guard's Lamp (bible §16, empty & error states) ———
+   One amber dot breathing slowly (opacity ONLY, 3.2s alternate), above
+   a short lapis→amber thread of road. The lamp's wrapper carries
+   .anim-scene, so the standing law applies untouched: .is-scrolling
+   pauses it, .calm and prefers-reduced-motion still it (base opacity
+   1, so a stilled lamp simply shines). One glow shadow layer, 10px —
+   inside the ≤2-layer / ≤24px budget. The thread mirrors in RTL:
+   lapis (origin) stays at the reading-start edge. */
+.guard-lamp {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #F5B544;
+  box-shadow: 0 0 10px rgba(245, 181, 68, 0.55);
+  opacity: 1;
+  animation: guardBreathe 3.2s ease-in-out infinite alternate;
+}
+@keyframes guardBreathe { from { opacity: 0.35; } to { opacity: 1; } }
+.guard-thread {
+  display: block;
+  width: 56px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--accent), #F5B544);
+  opacity: 0.7;
+}
+[dir="rtl"] .guard-thread {
+  background: linear-gradient(to left, var(--accent), #F5B544);
+}
+
+/* ——— Print: the ticket is a document ———
+   "Print / Save" used to print the whole dark app (nav, SMS preview,
+   baggage cards) around the ticket. Office staff and passengers print
+   the TICKET; nothing else on the page is paper. So print isolates the
+   .print-area card, re-skins it with the light document tokens (paper
+   is light, in both themes), kills all animation state so nothing can
+   print mid-fade, and asks the printer to keep the company band and
+   QR colours exact. Screen rendering is untouched. */
+@media print {
+  :root {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #ECEEF1;
+    --bg-elevated: #FFFFFF;
+    --border-subtle: #D9DCE2;
+    --border-default: #C9CED8;
+    --text-primary: #16181D;
+    --text-secondary: #5C6672;
+    --text-tertiary: #5F6B7A;
+    --accent: #0B63E5;
+    --accent-strong: #0B63E5;
+    --shadow-color: rgba(0, 0, 0, 0);
+    --glass-bg: #FFFFFF;
+  }
+  body { background: #FFFFFF !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+  .print-area, .print-area * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  @page { margin: 12mm; }
+}
