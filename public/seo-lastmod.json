@@ -1,0 +1,1750 @@
+{
+  "/routes/kabul-herat": {
+    "h": "4f8c77e0a90686cfd383f691b28422ef004a494563d9cef3acb510d6d4338f1e",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-kandahar": {
+    "h": "72d49c349bf71a470e3f37e267abb33a441211a695a7c241feb1ad390dda6f2d",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-mazar-i-sharif": {
+    "h": "d843fe2c06a43f003c2e4269e6e24eab316154a7cca8d9e145d3a1b3d22e904b",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-jalalabad": {
+    "h": "da08b75f91f871bdaa427e3a67e7e4b5525dfbf046c9e2b63613d7d1ed619e46",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-kunduz": {
+    "h": "cb059e48f3eac02aaaa935ac05d41cb37af7001427f7f4ffe81c43ec4ce5caad",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-bamyan": {
+    "h": "693dc9631e094076b77ae285080b4439999ba9e7c35c158a3fdd478b50a18775",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-ghazni": {
+    "h": "3e18120e36628625e151a50b84376de1b4c110545cc2ce6a37f56ab8e43cc435",
+    "m": "2026-11-30"
+  },
+  "/routes/herat-kandahar": {
+    "h": "a1ab64085baa9e309adc43038d2fe038294782f5f4b6b593db6aa0ba8d1c881c",
+    "m": "2026-11-30"
+  },
+  "/routes/herat-mazar-i-sharif": {
+    "h": "45ae43e1fefaa56895fce6225a158d7971d225fe3f0957ed1ea3006f042ad7d1",
+    "m": "2026-11-30"
+  },
+  "/routes/herat-islam-qala": {
+    "h": "a8eea77aeae67c12ec0289fd030b4eec32fd7de1a0dcc79480fcf70bf7c74bc5",
+    "m": "2026-11-30"
+  },
+  "/routes/kandahar-spin-boldak": {
+    "h": "551ac0e72b55894ce749360a9b950cf8ec030d5248c787d2098bfea0ac15c75b",
+    "m": "2026-11-30"
+  },
+  "/routes/herat-torghundi": {
+    "h": "c672c06b9173054b315cf00612e5cdedc9f952b1673bd4e8a0946ff3bad7f9cd",
+    "m": "2026-11-30"
+  },
+  "/routes/mazar-i-sharif-kunduz": {
+    "h": "028db673ff0573c6673f6c0c35dbcaf2aacaafa7d2c555dde71ae09b6b8606a0",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-charikar": {
+    "h": "fde2b24ccb2d85cb50b0c083d86b9eb88aa16154495c4a2ccfdd229fa2ff6ea9",
+    "m": "2026-11-30"
+  },
+  "/routes/kabul-gardez": {
+    "h": "de5a41b6ea51fdee85182b741f238a51097eae2fb02b3a2014efbb4b5730e0ea",
+    "m": "2026-11-30"
+  },
+  "/routes/jalalabad-torkham": {
+    "h": "f314937d965af6e9333e5793016a4d972746fd2bb1c2bd643b31bca7d19f8438",
+    "m": "2026-11-30"
+  },
+  "/cities/kabul": {
+    "h": "f01b2c80bba2a178057f359bd1c97297d115ee4de3caa452dcacc9137d731694",
+    "m": "2026-11-30"
+  },
+  "/cities/herat": {
+    "h": "781ede89f654a39a686ab84042bf24a258c7f620d9f6835b3f63d9cae39a0ddb",
+    "m": "2026-11-30"
+  },
+  "/cities/kandahar": {
+    "h": "893b70ae9769babb15aec4eaf3351a31869a6e69c78886ef00759c3136e00252",
+    "m": "2026-11-30"
+  },
+  "/cities/mazar-i-sharif": {
+    "h": "e6bd82626f7052822d6302604b329625016d20c79802a9301e90304da9fd3124",
+    "m": "2026-11-30"
+  },
+  "/cities/jalalabad": {
+    "h": "bf8b474ff0274f806a40b1a48fc4ce9a58e3349eaf0b808eb70bbb0eaacd5762",
+    "m": "2026-11-30"
+  },
+  "/cities/kunduz": {
+    "h": "4c4fdc3c8c6547fc9473549f8d6f50e924ec9009152df2436b48d8bb48a924ff",
+    "m": "2026-11-30"
+  },
+  "/cities/bamyan": {
+    "h": "fe9d7ee1232de660ce8c1f9c55459c8824d390f16ec638dc7db45279a629b19e",
+    "m": "2026-11-30"
+  },
+  "/cities/ghazni": {
+    "h": "0133a04202f5f97ed6c5b90a4ec7b0e75121da91d544a357b0af9a5e55b1a7ee",
+    "m": "2026-11-30"
+  },
+  "/cities/maimana": {
+    "h": "c8e3d14ee00098f78f98cfada27802c2bf86a7ca63fc4751d7f64831eba9a353",
+    "m": "2026-11-30"
+  },
+  "/cities/pul-e-khumri": {
+    "h": "ecb353d1ad4a9745dad12bb47a3c52e55624e36f3fa5a0cc82d22cb8087d92b3",
+    "m": "2026-11-30"
+  },
+  "/cities/lashkar-gah": {
+    "h": "ef5c51bb563d963aac0372718f6059eab2792c55c5da35fdc354e5ca3939003c",
+    "m": "2026-11-30"
+  },
+  "/cities/taloqan": {
+    "h": "acb1b7f19ee8a1b55c25198978b2c08272054851605f1bd94826d0aef9425cc1",
+    "m": "2026-11-30"
+  },
+  "/cities/faizabad": {
+    "h": "bf79bd4f4ba875653c3eb2f787d091f4fe736a02c4fe975eaf0b51f0de3fc8b0",
+    "m": "2026-11-30"
+  },
+  "/cities/aybak": {
+    "h": "71fc545c55d6c5908f8b8c6d8522111caac98dda90b667efd288b36ce35f1221",
+    "m": "2026-11-30"
+  },
+  "/cities/sar-e-pol": {
+    "h": "4334cb91ca9d79b6e67579eef39cab6aa92edf65b3e29e0e010fb4532c7606eb",
+    "m": "2026-11-30"
+  },
+  "/cities/qala-e-naw": {
+    "h": "1ae2f4dd8d4e3a2087d6fc7ee886e0a66469a746dcd066335ed832a80d47c059",
+    "m": "2026-11-30"
+  },
+  "/cities/firozkoh": {
+    "h": "1f8fddd14d1f6b227621152ce0be6bcf8454370a64739fa3e144c3371f296793",
+    "m": "2026-11-30"
+  },
+  "/cities/tarin-kot": {
+    "h": "b898450a143b1fbbac41c0bbe7754292ab635672342adae55f9e91896a42b7a7",
+    "m": "2026-11-30"
+  },
+  "/cities/qalat": {
+    "h": "e47e0d676fb75827df659cad0185b423afb7d477d9a175c4b38eb58f04de8345",
+    "m": "2026-11-30"
+  },
+  "/cities/farah": {
+    "h": "dad854388058a08e3bc58570c082bc503af435aed4723216a9804bc49636d540",
+    "m": "2026-11-30"
+  },
+  "/cities/zaranj": {
+    "h": "b7e5eca1ce833049ca2f12a0fea4027306c99768e53bae521ad5bd4e5a01be7a",
+    "m": "2026-11-30"
+  },
+  "/cities/gardez": {
+    "h": "30590550b62fd8024a64bcf1722ffe0139f0bcde43fcd85720b4743feef54f90",
+    "m": "2026-11-30"
+  },
+  "/cities/khost": {
+    "h": "247937e1f2043302434b4be6e2182fc7f86d82e4088f3d379208cf5d0a85d7a2",
+    "m": "2026-11-30"
+  },
+  "/cities/asadabad": {
+    "h": "a64cc76a9ad8bf72abf0d91bccfcfbcad2eb9e016abc1e3c96e039b0cbe2b3ef",
+    "m": "2026-11-30"
+  },
+  "/cities/mehtar-lam": {
+    "h": "fa244f999702af92b945f93271887804f899319d67da370bbf9cbacf2a1267d1",
+    "m": "2026-11-30"
+  },
+  "/cities/parun": {
+    "h": "c7cd1adaca796d1cbc98ece1153c1123a641b39dba592e29a1ab22fb16ccedfb",
+    "m": "2026-11-30"
+  },
+  "/cities/bazarak": {
+    "h": "dab240fe45956a0fbf4bf0e195ff1277ad39b98aa078e6194998a335baadf9b8",
+    "m": "2026-11-30"
+  },
+  "/cities/nili": {
+    "h": "955b8b69ba26dbca1746d4610713fdbbf20515b05e55a9ea429e1cd5eda615d8",
+    "m": "2026-11-30"
+  },
+  "/cities/maidan-shar": {
+    "h": "9130f04734ea1d341664d2c7c91b2168000fda4b0edfce4ecd3b7aaf61ec7b59",
+    "m": "2026-11-30"
+  },
+  "/cities/charikar": {
+    "h": "e1db92d1edd6605496b1641bf792763d6076ac357b3ce28aab66b278931c3981",
+    "m": "2026-11-30"
+  },
+  "/cities/mahmud-e-raqi": {
+    "h": "237970ca57bc855543dded62129323d5a15e156b3c8f95e446721cd2d47a57da",
+    "m": "2026-11-30"
+  },
+  "/cities/pul-e-alam": {
+    "h": "9d02c5f066b6d14efcb61a0cff7ba1bb8ddb310b9a0c2294de009260cc5062ee",
+    "m": "2026-11-30"
+  },
+  "/cities/sharan": {
+    "h": "ec06314dff58710a6f77f38e52f51940abc2b5f9db58b5d1dd96998a101b7451",
+    "m": "2026-11-30"
+  },
+  "/cities/sheberghan": {
+    "h": "0c002000a22a637420d1a21c5032621bfed02d888aa049630c78f4897072642c",
+    "m": "2026-11-30"
+  },
+  "/cities/hairatan": {
+    "h": "920f6354d97c18942343caaf7b1743d0c489448683c732c835a06b2bfe0d2c62",
+    "m": "2026-11-30"
+  },
+  "/cities/islam-qala": {
+    "h": "f3ea383c3e66377a996c73a25060708a545d4407d91f7620540cf17750a3bb9a",
+    "m": "2026-11-30"
+  },
+  "/cities/torghundi": {
+    "h": "060dfb8997a89a629cba67cc89d2eb26159f2d5dae9fad11231729b41305c0bd",
+    "m": "2026-11-30"
+  },
+  "/cities/spin-boldak": {
+    "h": "2bda753aeada1bc6fb49eb47dd1e840a000aab2fcdd1dc06e15b7341cc7431c2",
+    "m": "2026-11-30"
+  },
+  "/cities/torkham": {
+    "h": "7749f747cf23ce94e3d6006a14a2312d061f0ba355e6ef0c62b2e9a8cf77ce28",
+    "m": "2026-11-30"
+  },
+  "/cities/shindand": {
+    "h": "9f6920a68d01b617a9921d99eeaf58f0d442d920c87554a87bb4e015e1436d65",
+    "m": "2026-11-30"
+  },
+  "/cities/delaram": {
+    "h": "ebc6b50d062c864092d1b668b6cd820f352940d32df4688cb1aabbc5beba3b67",
+    "m": "2026-11-30"
+  },
+  "/cities/gereshk": {
+    "h": "8a642c2da0620f48742365be282bbb96c252a8e41603a5543f58c92fa5d9713d",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan": {
+    "h": "cd1935ee16b9cd9c76b8f544a3de2fe2ca46ff35e31d2c63d33bbfee16c101a1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/glance": {
+    "h": "d216766b882de24438deee4da7b1e7c487c60cedb8cd61bcbdb49a76fd7ec815",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/sections": {
+    "h": "cdbb1467be4c6fe7eaa4e124289256107ea3db079ee067ca9e1028814f1afab6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/timeline": {
+    "h": "563b6fbae52d1adaedae6fa3853d071f9faf79bfc1497900e24bc98a41d52cf6",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/gallery": {
+    "h": "3c53b60761f70e31ceb2cad483a7eee791268ba06cc0f1ab4c1d826a5845cb7d",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/reading": {
+    "h": "d68f7e786bba48a0f9d88b9249cca83b85976c9e2c18596d5103eb028f208a17",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/records": {
+    "h": "1827e47e30658b94bb09e9156bfcb96ba4249dc11a6cb1a153381458909984a0",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/credits": {
+    "h": "e2e29fc0e24d810ba57529b6c867cbf23979bc73e12bc07306f19bec7884e5cb",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/music": {
+    "h": "f3ea315806acd0d9cded2fa3f6879ad5ff05ceff3fd54e8c846a5fc0b610489a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/films": {
+    "h": "326dca4743befe24942103218fc9028c38cd961d81f712889ba345acc4fd7e0a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/themes": {
+    "h": "102488e51f82a4b954cacb42f62f7091dbfb0471846b700957ab73fe704a2655",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/register": {
+    "h": "da93567527a12132d20ccf01136c3e00123955af528980d7e03829a6de27c1bb",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/map": {
+    "h": "90c18dcc24ba266e826533da281fcfaf4c810f380dd2892d31f789806fb53ee6",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces": {
+    "h": "c355496497fd7197ea27963c9b6e78f20fa3b11562c184a1e8705fd95dcd3b0a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/kabul": {
+    "h": "8c066c30f393cbf498e258624d477a2d3102e4502759c22d86b9e40385dc3350",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/kapisa": {
+    "h": "2148f8630c360159e06dfe681938bbac0d32cbb71c9c4e4cfc48e116c9fd6577",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/parwan": {
+    "h": "0620ef30979261ec65a0128e32974295ef026e16716df06b7d318257ea762065",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/wardak": {
+    "h": "417173d7ff0abaa8beb589e7ebfa4cc3f8f481fb0e8881850ed6fd74da14b3e4",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/logar": {
+    "h": "8b07eaf91356b538768e7f6496a122cf9166cce61ef63d9932fcd6d075f06d49",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/panjshir": {
+    "h": "cfab8daaf28c37f0943d6d268be0c26cd89706fc143804e228c3a8e1a47253d6",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/bamyan": {
+    "h": "8100aab25ad25444658399a38f98736639d21dbb34154fd2f84f895516279096",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/daykundi": {
+    "h": "b8f5c8461ddc52651c1e93ab97a49e1b3b3594d0b5732cd0e32b250450e27737",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/balkh": {
+    "h": "2ea162afeaddb9cb112c571ecdb9aaa31072fedd6bdca598091e14257eab5f82",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/jowzjan": {
+    "h": "21d4b5ef7fd0627eed546ca6bc6b512eab7c4081401d01cbb5e9b3fe4d11b05b",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/faryab": {
+    "h": "3bbb26c32c1aed6f406568fb8d91ba642db72da4d4ecc9c4ef1f2f9728343c77",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/sar-e-pol": {
+    "h": "b6a0ad59203473c1bb377b304a8d88149f80d30c2553b6aa785254e8d10723c3",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/samangan": {
+    "h": "ca1e4713263c6b9467b2b3a3e79052b6bc1c5b025d6b75486e68929a1da830b8",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/badakhshan": {
+    "h": "ac0e617b833e32276526b62a98ed609e410f4e11e3f712abb4b7b9069a0b4ab6",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/takhar": {
+    "h": "6b921bd65af2bdcc53ef3d2cc2ef7602c8c0ec838209d1978b3d18b2086d4a8b",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/kunduz": {
+    "h": "df7cf31da63170b02d23aa25b562e9eeea4d492696eadb812bb63db73ccddacd",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/baghlan": {
+    "h": "08743f1ad91380d83b3b77b20b21059044e1fee0bde64c438e7afdb58a24fb5f",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/nangarhar": {
+    "h": "f3e2c3bb6b4b794f7317c4c12113536f5c34dbffaa61dc0747a04d056dc2a005",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/provinces/laghman": {
+    "h": "6523ae6239ee7f889a740da404050abab895e3755e4c2a07e826a61b045597d0",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/kunar": {
+    "h": "0b37af23ad2f2cde0d9691cf5bdc58dc3cf7986cef7a95400a1439e5c1cad316",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/nuristan": {
+    "h": "53792edfea53c62589e25588f7c72baaec14a0bebc7c7a1627f9b6870f221e42",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/paktia": {
+    "h": "6cdf6f157f2dd0b419ce790b3e76f139de41ea242680bfa446fa1428ea9d365f",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/paktika": {
+    "h": "b36c455422c80ec196dadc13e8937d492fe16dc3292d0e21fb6b13d6d987f2e2",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/khost": {
+    "h": "9e1bf89fa70bc9ffba017804e8c90e8c0dde128bd7395244ed938c4b71cfc817",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/ghazni": {
+    "h": "4f6f94b1f9fc30f904a1bfabfd7ed9119c9a01f652f8039306e10892cecd89d9",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/kandahar": {
+    "h": "b83275b4d179ba497228bf39903426a3a6dd0fcaff456632011e3b239747e01d",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/helmand": {
+    "h": "04fa9f2ea9d7bfcff8b7612ae0035711375ef1afb11014bbc2e7a9cb493e6f8f",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/zabul": {
+    "h": "26492c32e35ee09382dd20416ca9bab97fce280dc9cd17c2c636d66f9aeb06e5",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/uruzgan": {
+    "h": "56219509e6192e8e3bfa73d951f2b1efa74f69a822f3290334088e6e64e73e6a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/nimruz": {
+    "h": "f583bddbcf0fa79dbb1095a471a1bb500d75f691f1e281847df489c8948997f3",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/herat": {
+    "h": "c36d72273a3f93ee330e8cfb06565276399ab567ec19b9acce5aca9c451798cf",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/badghis": {
+    "h": "7349c49c21345ff4edeaa45dca7a3135db61bf584cdcaec34478f5b1698f2c1c",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/farah": {
+    "h": "b5de3b19b2c996a5f64af723e009093e0626fa1aabed5ab665ce3af0d98dce72",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/provinces/ghor": {
+    "h": "5015fbbec1bcfef425fa4a5bb209fcf5de8f90d270fcfd1bfa56af95d164333a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story": {
+    "h": "42f478914957b746745c3b33d3778a38478bf746e622eb6fbcef9af6502eb817",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/shelf/stories": {
+    "h": "412aee836860347877ce9e1a11d908ce0ca1340d43732ec4fa4fb17c3f922337",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/shelf/gallery": {
+    "h": "d0a58976480b7ff06b2f5265fe8eab5f9ebe9e3a6bc0d9d727fe3d82edc172e1",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/shelf/listen": {
+    "h": "7cece873655b117ac16ddb65729e9996991822da77e3b0c28722105261586567",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/shelf/reading": {
+    "h": "8d00ab2318c44d1fe7cbc64b954046fc5bb5c0614f744d94433e7f20dd15479a",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/shelf/facts": {
+    "h": "607bf2f3dd4fd996d53095887a8f1affbc95e6d821f853d850bd8869928bc181",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places": {
+    "h": "3b036ba8f477692702700e0798cb4a629c67a9c201ecef00dedf6da8d58d87d0",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/shelf/stories": {
+    "h": "1aa3d7e7140913982cf8511fc97b1e8554daf975b431cc81e2a5c2f111794d29",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/shelf/gallery": {
+    "h": "758cbec49c41f9ebba2164e431df1467b55386d6c68df8cf90c33a14c1b3ec3c",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/shelf/listen": {
+    "h": "8e3dae08207f9787b4624325fc429e9679089e9bccc49d989d9f4809dec099d8",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/shelf/reading": {
+    "h": "a18c349b4289c724dc520b8645d86b6b452ebaa04051d03794d99e8e5bd731a9",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/shelf/facts": {
+    "h": "cdddc6867227fd259d21483ad0a02bd7b98b9948100d3ccff1869b262723a247",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people": {
+    "h": "854dccf530bbd716556b6a7c600fd1e69d2ef645625f2660c3ffa0e2096422ca",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/shelf/stories": {
+    "h": "c3e46a3527a0419fa86c6058109383decb1f29b62cf1a451a85bc24706d7229b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/shelf/gallery": {
+    "h": "ef48cb1a661e46ec70fc08e0fbdae184c7a1141a011bce4479758d61a152adc5",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/shelf/listen": {
+    "h": "a1a63dbe29284460d9b8239219078c5aa0c29e704bf13d8137b0a4dc2cd31a04",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/shelf/reading": {
+    "h": "8c72724d5194837d5dd1bab2f503effc98fd71534963d7b5c8cfa8695ebae481",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/shelf/facts": {
+    "h": "b1931891154bf616fcd454935340bd8f8568da3bdd2756ff3cd0b088b64c8026",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land": {
+    "h": "3a5da063b382ea91f9762551a06ea92105d885a0dc5bc02ac2c274da00146224",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land/shelf/stories": {
+    "h": "e199a8dff068dc91e458c88a25be17474bccf330553e4ca9318e547b725433a2",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land/shelf/gallery": {
+    "h": "abbad9fb2c33eaa89ee66a72abb053fa61d802f26a409e1db091c9dd44935f36",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land/shelf/listen": {
+    "h": "db724c9f2889e095518962d3b25e45b7f7995c8e4d6aa1481aa2ab26d8d5115c",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land/shelf/reading": {
+    "h": "e2cf6a4b182c6612ac1fe144894fa38c5727eeb86359ea7bb51a9d5eba5ae303",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/land/shelf/facts": {
+    "h": "bfa7cc2497ea0cce79fc4b4b0302013d28c3a5e1975a4641320a4688263eee61",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands": {
+    "h": "8d8bbc0197ece8f44354fabb237844ba37877aec0e0deb3e4c17deacc1d7e134",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands/shelf/stories": {
+    "h": "e26caa58949d4f053c4978376c011352a03fcbecd0f1c9829023ace46ac31adf",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands/shelf/gallery": {
+    "h": "2a95bfe17425efa09f1d61940a0d1dd98b03ec31778e29fe97b922f9cbcd736b",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands/shelf/listen": {
+    "h": "214931c7f3420851d1380bbb76e97c68bff120350fde5bca7c6a196abda9bc8c",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands/shelf/reading": {
+    "h": "046b3ff7e20982da1e3713510f6c622f2be65ae406875651013bf341eda5fc86",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/hands/shelf/facts": {
+    "h": "73a134a58a9c7d8a82447ff8888893f7c61d683feeacc44972c92b76b764ec76",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/minaret-of-jam": {
+    "h": "2a4ed7e9eb110d049b8d3fd5d6ffbd0fad4d5e834bc24861459714312a4e2118",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/bamiyan": {
+    "h": "2a9c46e01929ea3979b04d5eebfb06f6b63e012a521faa68ea8ca271b2ab3fb6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ai-khanoum": {
+    "h": "4eabebe79b38d388e83774148528acaa06444b7c07cad4ef0ac659db6b3ca7e4",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/begram": {
+    "h": "363e7cb9970dc7e2e17fec9da542a65a362fcbf67d2e991a4fb25195fe66b50b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/herat-citadel": {
+    "h": "b5cda3a46882d1dcae0c75807ec7e30505fa2e61784baa5d19319766bf7f130e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/tillya-tepe": {
+    "h": "89f5927515db0608b335ed10b8427fc7a99a4e03f5b8e9471c408fba65491fde",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/rumi-of-balkh": {
+    "h": "65e0e33f5a4b11bce29c747ca1e32e2bb1985628df58af69fc71d804e9534f65",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/band-e-amir": {
+    "h": "69a0ee756c6aa4d07d5c66fa42b1b16e9b477a3ab936fb676d330c5f8c09c96c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ahmad-shah-baba": {
+    "h": "620e9304af18c468fc29f4a61570dc5031f78261e722bfd3ddcf5d1fdbafd0cc",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/buzkashi": {
+    "h": "326c289d8c68ea2a764da61873bcaf3cf0e0ea011c3aaa77ddd1ea87f75d15c2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/wakhan-kyrgyz": {
+    "h": "a220280a263c8fcabf4853a42b1b6d75f060c9a80d25c9f6c6a84854de5dd4d6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/nowruz": {
+    "h": "d14e6b9a86939ee863f427ddebe3e77820bb1616131e4d8854fa521f87642ba2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/herat-glassblowing": {
+    "h": "0a23e95a396be6f3b309fb3594b246f5b8e6cfd63452db1d7285d50d58c1101f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/lapis-lazuli": {
+    "h": "7d8c1590b70aea879e2c2f4668be48354c27e1e1e30a4ce32f3a792abb6b9458",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/herat-saffron": {
+    "h": "2b9f276d5fe0363f0f8263174cc1a8b0fb246bd3be4bcc9a9cdd81264813f330",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/rubab": {
+    "h": "e97f5bf3d6878a160a1a3c5babd2b746b6465f64c36163ec19aa9121921a3771",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-national-anthem": {
+    "h": "e3841f9fed7dcd7a2351fdb4a72b148f64f9675fb0c4275a1da91fd44f1fb656",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-tricolour": {
+    "h": "49f9bca0374cd56f0609cf00c9f324952ee9d9728f1d960294e9e85ebaa1ce2d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/maiwand-and-malalai": {
+    "h": "41be498b6980ad59900b41b897dc177fabb62b01dae993e9017455a4d511d214",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/graveyard-of-empires": {
+    "h": "c7afd9c5ae367848398ccc301012de05c1af262e58769da8bf5dfbe6bad7674d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-afghan-girl": {
+    "h": "0720f0250675d79043c89293a15910ad359f72bf3b15be159c238bb80b7ad36d",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/the-time-cover": {
+    "h": "ae9dcb32a207782a1785fa2a9f8a973a9d652f8f19f5c9c9bb38a8eed6a3a68e",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/places/herat-friday-mosque": {
+    "h": "64786de6b23f5cfc6d5aaea3ec83792e08147bcb9b399772359f34fe5fb02ae1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/blue-mosque-of-mazar": {
+    "h": "9f18780ade289d6753ad39dabfe042b5d28f1eda5a9a88b0c8f86093a4c5e391",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/attan": {
+    "h": "39033c8fab16c5ccd3f94f2c11c7c1b3b5240c43d0f849d4813481e5dd4f6967",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/kite-flying": {
+    "h": "8b8316ec053a88a4c042e823e5a2ff56b072646e2c27c6e456decd8d4e169638",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/afghan-carpets": {
+    "h": "843a13e7645b87d2db080cde87c8a0b3acd0ff9ac214ce175affabdaefee4c43",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/istalif-pottery": {
+    "h": "f827130ae2482d485e68be74fc153a780fde0d49f955d091f266c9d259cc9a2d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/ahmad-zahir": {
+    "h": "777607b917af06ab498cb8b671e2cfa9f414766f7636504940e0fff33b65a817",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/behzad": {
+    "h": "6ef41079a71b86a542adaa2427e751b17302637ce83006106856f65dc8180933",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/jami-of-herat": {
+    "h": "e31acadcdcaa0a5d42d97f60be3adced5d9380f4ef49ed29825890c28aa1d73f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/rabia-balkhi": {
+    "h": "e57c141a2363138b1f5ed9630da7f592e3d9f9dcea701d55d60c9ae14538c551",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/khushal-khan": {
+    "h": "3adb790e80b7548cf302f5c5351cf78bd6d3109661451d2ddd27ef77d2440e1a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/landay": {
+    "h": "a9f38f74f1c57389be2079963b75773681327ab9f3285167046a84d4dbf6f34a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/qabuli-palaw": {
+    "h": "a49bf58f10ab293eed6c63df6d65762932d3b8971ccd001829d149de97cd5677",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/mantu": {
+    "h": "137cffbad65d2a318312ec6b1cf45d800f9826431da5e5459a7869b0facae495",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/kandahar-pomegranates": {
+    "h": "32c7aa17b0f95d66fa5194262398ddf201be43238097a67f36e2117e89e122bf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/the-chaikhana": {
+    "h": "2efe831c1990659b67c20f61bae70b0b1d646e2f73f42005cb35c8adc8f4274a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/musalla-minarets": {
+    "h": "fea6e45a8d2bfeb7f1582aeff0aef3ea3d7abb9fc94ad625caa76a330c443adb",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/bagh-e-babur": {
+    "h": "40961ef594f08b54ac4ee26452282bd1dcfa50ee1df1d59f27f390911883a355",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ghazni-minarets": {
+    "h": "ecd2a023a3f61d9432ab2b13eaae4f2f6b1d886e808cf4f67e27604588de7ac5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/noshaq": {
+    "h": "3ce55234b899b1a24407440e9abccd97551d073250661dca7ada5e02e00886bd",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ghor": {
+    "h": "0a9d3a374a623cd9c95e52be130264f5c893230336939933b9a18aa60564dc15",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/poverty": {
+    "h": "cc231794fcec6555f95248687b3f53947e941c065af5c384c129f0ca263fd133",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mirwais-hotak": {
+    "h": "77e21e372c0b263ae3a959091aa6f1cb89ebee52c05be41b7da1a01f28eff121",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/mahmud-hotak": {
+    "h": "ad0d3a1f8bb690e15de8477abe756a79a554832eff2ad0de5844b279973852e3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/dost-mohammad": {
+    "h": "1c5afe9c0e050f70c3f50ba59df392d855ff6f07b34296152b249f7dc8f42bbc",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-first-anglo-afghan-war": {
+    "h": "7423dd95f4f85059e352a84f6bc19f00577b7b66b791e05c1fef7100b5d655bb",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-1842-retreat": {
+    "h": "0c7a928212028d58345d4eae036a257bcfcf49368d134f7d0d4ddd7f3765fbbb",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/gandamak-and-cavagnari": {
+    "h": "3488b5bd2f3d5597393e4db0b0e7e0b9e862c3dc40e8711abc9f7e8fd0357ccd",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-kandahar-march": {
+    "h": "4209feca86009777d76ff0ee3d6e64b0b7db94d2cb8558fa65703e9d1e3b9490",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/abdur-rahman": {
+    "h": "bce5f86062a6fe73ab4330b209649eeb1415f783ccf8d18ca323db73c2432780",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/amanullah": {
+    "h": "ef7d13912a6cfdbe7be1611d89d9acb869a5aeec875ff07f265a87995ac78587",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kalakani-and-nadir-shah": {
+    "h": "33e791f7281c7ab080cb48cfb3da2425add6fe4e09ef1466fad624442f72d04d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/zahir-shah": {
+    "h": "8eee7a349fe916daf58d70af6e49711723fab66ff8f94cebb33c6210b041eb19",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/daoud-khan": {
+    "h": "e3491dbc82249616316c12e3d91ac966a98c8a9e697a7a8c66761c34eb4fc4e1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mahmud-of-ghazni": {
+    "h": "a4db903a29473a2573fa7b5f9c9ed665f7ea88a4fcd885d113b63d37b67646e7",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/al-biruni": {
+    "h": "efeee10a60f6d876ff356ad83d103a9125d26f9866dc607c388624793ca78b84",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/sanai-of-ghazni": {
+    "h": "6edfa549f5ccbac0c3c6a6871a88924950b1c3de28a3aef4e4dda77e2b1ba1a5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/farrukhi-sistani": {
+    "h": "184d2dec819184c90610315ef365cf70d7e918165cdc4f9699aa54d22a53784f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/nizami-aruzi": {
+    "h": "39e4c1ade469fa9f64fd53c765239653e046cbfc64ef9451596e248ef96c22f4",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/timurid-herat-gawhar-shad": {
+    "h": "78c7e6daea12b1c7caf4a4ad31f02003df1989aea936f76bf200891539ab1929",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/lashkari-bazar": {
+    "h": "d6a65fb4b92619a6be693f81dfb76d3d6972d6851be7246aed0cbe19e1daa4ec",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ghazni-the-city": {
+    "h": "5d6d08698d9a45b5d0d46173bf7f54599f0fa3b50e08df8893c12826001d5c66",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/palace-of-masud-iii": {
+    "h": "558d576463adab0e2792b4ae9a9cc56c65cd7a9539649d6d0be62a4bf09cd421",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/balkh-mother-of-cities": {
+    "h": "1cb9365f11ebf20553c95887011550a7058c4ade0c2d95513727654f821035c6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-shahnamehs-composition": {
+    "h": "6602c8839830d67494d11478f8bd73964a682348ffae2ee64c575f20e15c3a4b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-samanid-renaissance": {
+    "h": "41c0990a597e555f22c8f3887b3d5d6d1d78bddf147b543d21b6078d8e9ab8d1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/mundigak": {
+    "h": "106065080de49887c7061ef5d0abfa7f993ff92de1a6371ba7035b2c1db1fc59",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/shortughai": {
+    "h": "7506b9254a3e0b3931e41852d25a11f11aaa41788f66f3109ba63ea2c2e57967",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ancient-balkh": {
+    "h": "28c306e275e547ddfd2dc800fb12236acf847f7a80d556ca6837c88940dba69f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/the-oxus-treasure": {
+    "h": "dace127b2600c23a8b08b75d11f9410345f969962f88acd1ecbb506c64f3a13b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/gandharan-art": {
+    "h": "b6eb690c244edd90a059f4dccc438e1c31c27495e780c8b59825a7320137a4f5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/kanishka": {
+    "h": "e315dd2a9c47e5da417379e418ab03498759a579c686d5fb778c68d9220d354b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-achaemenid-satrapies": {
+    "h": "04a5b2d30a937560f21b190c08cd3d607c1ff58232cfe8eab83b2a15600fae06",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/alexanders-bactrian-war": {
+    "h": "4af20eb290f629a266c622a62466d1549f65cbc3bb9d13b0a7d94a8643a9f9c6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-greco-bactrian-kingdom": {
+    "h": "c01765d68fea50aa95130ec5d55195048be3fd33613b835dbe64955bac8e066a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-hephthalites": {
+    "h": "941039a8715761204f48427cf7d5592d6904d353d4f023ec3fc8b49f5c5729c6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-arab-arrival": {
+    "h": "fde4a6b64ec1e6acbf19a7b90ca92923d48bad6524a455f1525a32b4713fe49c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/tepe-fullol": {
+    "h": "a0d342ca98d6b9c7c8eca139c60a98216242563c85f0e6a91721498fa26f6100",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/soraya-tarzi": {
+    "h": "39bd7268dc53d4db5a2f5ab385ad49b6dd3cd50d3e60cd53896439b6e5ffd541",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mahmud-tarzi": {
+    "h": "c300d83191e92946d5da28db2253b41eea96e14c19dbb4c77fc42e53d1eda9c8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/bacha-khan": {
+    "h": "c3551bc89514318a51fbb63f81e01ab5c287b325dce3ecb7156915a00e3673f5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/rahman-baba": {
+    "h": "84b73ab44ecf5533317d00aa6a82b26af65cc1252d158d699d7b244ccf2f96d6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/abdullah-ansari": {
+    "h": "8b0a588c1b5fc86b83d8be56d447a2c01d496613eca558fb9c7fbfb30c6e6b84",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/al-afghani": {
+    "h": "bfdd358bb3a9dff9913987f5808fe29de1ea18378c693d5ae50f638415245399",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ahmad-shah-massoud": {
+    "h": "578c5ea2fd6087771f1bf7c7425492bb2ff20b83b6fbe607e0c0cf13a0379c9d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ustad-sarahang": {
+    "h": "b600f094c9670c5c38d5491a4b171f0881eed232591a058688103a7130f54d24",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/ustad-mahwash": {
+    "h": "41c17e486604f76af7bc77dcab57c46128bbb547ef3de96e2aa73a09a4818cf6",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/mohammad-nabi": {
+    "h": "61b130f112d4488eef3c91725e465bea679f76aee5fa9df29b8e9d21aeda80f8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/rashid-khan": {
+    "h": "3f8a66de7e947e13d7f76e2edd43711e9bd2c9ad3ba17d0bd34ee0f45f106e97",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/wazir-akbar-khan": {
+    "h": "d839281219fbc691295c38b1653e72d63c004728f9ea2f508aa29316e8e09cea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ayub-khan": {
+    "h": "b539fd8ae19c248db43891c25d8212f05c7f16772a6a124f013d380539c0e351",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/sultan-ali-mashhadi": {
+    "h": "b14c026a65980065e95a37a03889e89903f5f1cd2745f3ed800fd614861dbfea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mir-ali-heravi": {
+    "h": "280d5185c5c1d007cfca81a8e6173b398c0a3832dfa1ade049b77b8ffd3be65b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/khalilullah-khalili": {
+    "h": "ca9a1b3384ceb08b523a7f44628a1f8bbc01d1e9cd23dfdd9750940a2a84eec2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/nadia-anjuman": {
+    "h": "51c19b97b54b3237d085c0430d40abcb4de43fefb4288f8a948e6598226671a6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ahmad-sarmast": {
+    "h": "5788910cd4be81f72a5fdd4e52c7a23a6ee83d7d44d17ffa1daa8b243bc96913",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/negin-khpalwak": {
+    "h": "dc0e2a47845d6cfb5c31912ee40d643bb60ee633b1aadd3d44b0798e5d48705b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/afghan-dreamers": {
+    "h": "d898e3ef3afdb399ab719765ab94e43e23bcec6c29bcff12b71806beb089bb5f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/roya-mahboob": {
+    "h": "772b78b74bbe6624447af3721819e7f6bb089706341ff9230503f74b4f543501",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/kimia-yousofi": {
+    "h": "6d206219c8eeb1898250e787ad6b248fe2594593deb9b331c8e284a46e6977d2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/khalida-popal": {
+    "h": "8f7b162d603d6983d76e19ec57ac353bbad5fd6d096d92e154901e3b6078e192",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/malalai-kakar": {
+    "h": "7e2ce49e963443f961b3579bfb8cf49dfec4f2a238e233239a19d3173d1dd4e3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/habiba-sarabi": {
+    "h": "4c164ca1218873d478244b88c2163e345121eebbb762f8e86f930cc0427c1661",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/parsa-shrine": {
+    "h": "7819f86f303fa9d33daa6218810a8d2f544165ae92d3356b32e190efd6b226c6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/aq-kupruk": {
+    "h": "1492f451ceb813b9bb8a0ec3bd5223ce3be8ee6be052ed8e2aec7c56ac9b30ae",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/qara-kamar-hazar-som": {
+    "h": "3aa31cdf752436367d2f366dea5a79c42267f1a7dbc33028d410e9251a06eac5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/darra-i-kur": {
+    "h": "20a294109f50c0d92a74997f62fc56399b4400ec8417da79e5e567a66f2a6577",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/balas-spinels": {
+    "h": "97191c36fec81d6c398a0c828eef6870ce81009f2b35530c7cfbc814d2b7c7bf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/panj-bridges": {
+    "h": "2fede7dfd0c24c83aca545c7d3f98135980fe7a2558588a269ebb959e8e5fdba",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/yahya-shrines": {
+    "h": "ef7984a9dd5c8acc96c28b09973e7999f7995931e70398df90cbe2343801b9b1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/andkhoy": {
+    "h": "de3a9653c9fbb789545ac4303c1efe78701ee8dc3657b979c093bc19614663aa",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/maymana-khanate": {
+    "h": "23957e5ab2063557b7f5333b0f148276ee17ddac71cd038cb331cfe28178b0d3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/janda-bala": {
+    "h": "1d19e46cd45c9dbe664637ba592ac3633be85606125431fd4070e2ba0c21c735",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/salang-tunnel": {
+    "h": "8721decb19f1ce3acee08c7bd5f79ee19e4ce68d746768bbb07de7aa7ab5a5b4",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/hairatan": {
+    "h": "e08b75adbc3a4c7d9648d9c3511c96b90635ed2a518afc6be561939d616f82c2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ashraf-ghani": {
+    "h": "ba89e32c248c1427c35b658960ddb63ea3350ae9b5ea145b2514cd4644e57665",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/hamid-karzai": {
+    "h": "c04115fdefeca71387b4539bfcbb3c3f9ab8ae300a5ff6021e37f93ca0445ada",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/burhanuddin-rabbani": {
+    "h": "ef0b9dfe8b7d57707cbe79da704ebb12561b6843d5f71b6ea5d85d2d23fac55a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/sibghatullah-mujaddedi": {
+    "h": "c424ca7a3a1c9e9383fa49f218fcf220dc4b2a53a08515cd82058c4174148cbe",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mohammad-najibullah": {
+    "h": "393f547ac9feacb8463e6b775665d4af7be562fbc527809fbed1f016809dfc61",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/babrak-karmal": {
+    "h": "9607d18601bbd3facc9a880a853e2d312222d4bf77318d1f9cde93f3831b4073",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/hafizullah-amin": {
+    "h": "84d59c1472840592ca1bfe36e7221c87e08204e14d16f31bcbf1112fef5caba5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/nur-mohammad-taraki": {
+    "h": "25037916290a2ff96a687f308846ad10c7066cd1358900470469299f81737825",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mullah-omar": {
+    "h": "1baa482ff3731b31620b0b9094b5f8c1ade78795ad0a14a511f9ee44a72c3bec",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/people/abdullah-abdullah": {
+    "h": "5e0def54e00d2ae378e4dbdae49f80e7731de7391fd2c7f93572db64abee2ccf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/gulbuddin-hekmatyar": {
+    "h": "1de5f96846a7cafb428b9fd062205381e0346fb50336351384c9a56ee45bc684",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/abdul-rashid-dostum": {
+    "h": "d6533e34e051722a75472c0e92a55299f704ee96a3b3ed40d4746de6703acc03",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/habibullah-khan": {
+    "h": "3bf8eed833506de9966af3221ffd6db1cc4d741eae59424d5e942d209b5e92f3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/sher-ali-khan": {
+    "h": "5ec31b23f7beb37b2f0f3c0a225e9cdc9a5ce63abb0d9b7feadcdab46dd1c15c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/mohammad-yaqub-khan": {
+    "h": "77c73706ad38c6d6a689d1f11793a02d3544c3d8795211238383a6f72b4d0517",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/shah-shujah": {
+    "h": "33370365f3de3be2343b5ec7e625ea4ec891e972293196e27280b495d848fa2d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/timur-shah": {
+    "h": "5cc69539139976e4fac36fef8c0ae25c5db9698c2a5c5af1d21ed26e0a8b7e1c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/zaman-shah": {
+    "h": "a4eba81777064c4ddb5c5fabc478e9dd1eeeb7477206ec68308fd1a471e3529b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/hadda-tapa-shotor": {
+    "h": "3956ab795e057c8d2a21ac22367fb5c00179fc63502be1ceb57b9552e2f89616",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/jalalabad-winter-capital": {
+    "h": "941220eae82f1e57327d98eca80750bebfd5d6bb272e5702c28fe8d1be083d64",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/mes-aynak": {
+    "h": "7dec59ddbd7a1574d10b7765ca8f1feab45a745eb441e434b6e0f91d6680fd88",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/chak-dam": {
+    "h": "d44c87c2c3069af34e818d22285e0055d07c932017f3b75c9bbcf34056a7c0fd",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kapisa-kingdom": {
+    "h": "122d2dfb8810752efd937b57610209406a5a72ea280ac7315b9463942acca9db",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/nuristan-conversion": {
+    "h": "b330bbbd7802252113de379310ebb485b4a9947eec85135391bfe0a81c04b05f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/nuristan-carved-houses": {
+    "h": "912c6cf4d87d2f84346e26cf37877cdfa1b8c85f9f57202ae0f7603571f0f82d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/panjshir-emeralds": {
+    "h": "9339dcc1a198170cb931583d7782986b96fe45a6e0c68f02c5fd0931a1b0ed8c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/chilgoza-forests": {
+    "h": "c617daa56657921f468e497cfde6d30e8e29c492619b8098093bb86ea907b5a6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kunar-deodar": {
+    "h": "876eb6a3dd53d58a79933c4d23a8ff35f6223bb98492001a32551868f19cebcf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/nuristan-national-park": {
+    "h": "3b73c7b94f398cd983d8f6c97d3ee972ab84616064703d1b1448bb15c7491bce",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kandahar-three-foundings": {
+    "h": "2cd76d05aac3d7d328d5c2e07da0d66fa591b0b8d303b0b2dc28da802bcf0384",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/shrine-of-the-cloak": {
+    "h": "af5cb1be9e274370102f0b18eee4619c72c0f8a5240006b98a8d8baf7bfb3a73",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ahmad-shah-capital-tomb": {
+    "h": "6efa3aaad00c8e3dd41c906b996c93f29f455d186a214d97650e27265aa1afd2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/chilzina": {
+    "h": "ce01e13293d80e9e4e68c5882fdb36c3bd14a42ddddfbb1a14e49a406d4305bf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/sophytos": {
+    "h": "1579de7c157065eb54caf58129c27dcda3bf369cf5b6ea31fef5f88b30c5f040",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/arghandab-dahla-dam": {
+    "h": "38bf84e19f90092e4f9623399963c0096b3dae8f0f5153893f1aa42d09587174",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/khamak-embroidery": {
+    "h": "bdadc93faa7d51c3baaa6de4995bc7b3c96c786f5912157a645fa925f979a2eb",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/qala-e-bost": {
+    "h": "a60e93ca4db550a68cc22e1b30a0318bb030bdf0833fa638805f130fb499a3e5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/zunbils-of-zabulistan": {
+    "h": "d690192b9954aa3e7cc290c082aa6a3860f5082bcdf1f8de9c5bedd56d89d7e9",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/qalat-e-ghilji": {
+    "h": "266a2b96e49eed4ebb7dbdbb384552b9f78786af79cedf1f17345cfa47d5e5ac",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/zaranj-and-yaqub": {
+    "h": "a6197bf2c591b5341eaf30d3e6b6ef9f0529ae3fba2896956dded9347f73e9e8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kamal-khan-dam": {
+    "h": "9ec846b58435c832f544744bc0f746a75874a980785d2ee5af0edc727e32da8a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/farah-citadel": {
+    "h": "9f9b5bc0668d675ba4f33abb378dad40de92349a8f12718f0a41e273d5d9ad9a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/bamiyan-eight-sites": {
+    "h": "3870fea3cce79dbb03690ccdfd05b964b9dcc7f2efea9be343923b819ce876e1",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/bamiyan-cave-murals": {
+    "h": "dc6eecb7b8f0c9e1dec2db3014091d98a7f7e24d9c610910cd55bdfe914ab5e2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/dragon-valley": {
+    "h": "ce1503e2ce42e3a38ccca7a4bbe20827a18769b7fba4b74684fa1e70e70e7c64",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/hazara-hazarajat": {
+    "h": "7041e975cfe5d123dc852b17db08ab2d5e5c800efcc9fcb117ae41dce2e809e0",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/afghan-ski-challenge": {
+    "h": "8eba74ede33a5546f0a72768e814e8abae5d2cd71aa345c4fec6c7063cbfce43",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/gazurgah": {
+    "h": "f1337adb1caa920762b6ec3f5a4f1b33698df2fcf8dc35cebbb87f2343f9dec8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/yu-aw-synagogue": {
+    "h": "42104a0301a53ec10f7da082b96202934ced331f0f8894e6ffeb88a7e461f0e5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/herati-pattern": {
+    "h": "248d7803033527c916c369523b3cdee1ae30cdaea158c2e17dedab935d44f535",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/chisht-chishtiyya": {
+    "h": "1340bc42372b029b84411de3e250e86334161adbc58a99920d69bb12fddb777f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/badghis-pistachios": {
+    "h": "bf26dbb3ea94a2a3c6f947ddaac5c1e7b417cd9736ed1bc3a40d07343227310b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/badghis-name": {
+    "h": "178a1341787bdb881c0dfb5112b25caae429fa84fcba1d4d5640243d6ed01c41",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/daikundi-almonds": {
+    "h": "b1b02094c86307b71391487b0b4b8f0da754cccdcdab6f6294823b83398fa8a8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/daikundi-province-split": {
+    "h": "e4a4a569d0b8924ed7c4a7b75d1e8d77b6845c17863f59ca073ed05490c722c3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/pul-e-malan": {
+    "h": "fbc963a2b980842f15732875b5bda521fe8c2bcb6a8a1e34e6232db7fd310136",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/aush": {
+    "h": "11fa30050e044f020fbe7058f12bb8feebc3eba23994a28ec5b7625a5550043c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/shorwa": {
+    "h": "486898bbb03f5e67433e10aab1393fd409fef61760e5b9fb4b78328b6df983a7",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/qormah": {
+    "h": "1d628eba6784a2e2f28e7e6076635546a15c8e0ed70d918b5bba35debfc90208",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/kebab-family": {
+    "h": "3495b564e994d5d554b894baf298b8e190e05c2f6f3901195715c2211775312b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/firni-sweet-end": {
+    "h": "40954f677f1b6f028a7e2f0b107aa18f5801f027f59cba673dc55b780a866634",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/doogh": {
+    "h": "525f160cfa79aeb3e0186816655916b7fb833a24aea24240814b4f9ef3ddc286",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/naan-varieties": {
+    "h": "800fc88463de44eb9180492d97fb6ccf8e883a519d3a70d1a9e1cff65fe185af",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/perahan-tunban": {
+    "h": "6ff7140777153ba34f2d82093d233e7ab4c77caf45bd3db930da41e32b272ee2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/the-chapan": {
+    "h": "6cd5b4dbe0e59170306ca7a18657f12795e9757a8a6599e5562a41fc8e5cebbf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/karakul": {
+    "h": "6438575ec25ac6418b63808bff4ae6b092b7ea5d2e3db7a170ed09652924c795",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-chaadaree": {
+    "h": "314b346cc75da0a5cde9c69d987496e7993c615e54575cac238cbc2a14c3586d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/childrens-games": {
+    "h": "c8a56a660b559fe4044b47204636302bec4f2f4ea58dee399a96f22532d33213",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/shab-e-barat": {
+    "h": "db495fc0dafeafb888de794f556f042da438fe9473e11dbb502b1b6860f62df8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/ashura": {
+    "h": "9767da13a58c3d38e06c2554f8e0950ac0540a8ea5b20cceaf262e525d75cee3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-funeral-1919": {
+    "h": "fe66ac2c1cb9905074a3c9833922170bc5064fa1374a062920d1f5927a0f9ba8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/jirga-loya-jirga": {
+    "h": "3b7224831676e0461dc4998da722d519c8247aa67b28cb9185537c22bb39e738",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/nuristani-languages": {
+    "h": "db1400078b95f188a1c68f17c5a2becea11444d44334aeca2625a2cdbd42d323",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/pashto-the-language": {
+    "h": "342e83e8dcd19f158a8ad80f42d2168bbc4f0dac7a01ff3d9c9b556c04cecc17",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/calligraphy-of-herat": {
+    "h": "468bd50e4625bfc98dbd12cf661b0975971ad0eada847d6978b45d8964b2f9b2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-helmand": {
+    "h": "86bcf04bcd267034f036ad479a932ee6d1c393826bbe98967689e05d0cbfcc56",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-amu-darya": {
+    "h": "39b74a995f3775177e6589c8165f9c09c21d3bddd4c52281dabec27ee8a3960f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-kabul-river": {
+    "h": "51dcae09d3e836ad08ada210201abe332834e109b2def41eec19f49669fa69ea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-hari-rud": {
+    "h": "a5936f69826b2fd93d4997089ea0e9d37d2724777c43af24fbffae0c9dd2994e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-murghab": {
+    "h": "6a8f4a9fb4cc22a62880e81bd051b1342193284cca248908e23e2909df557fea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-hindu-kush-system": {
+    "h": "fec249c5f1ba1148222c40653e8219534e991647bbfad3ff0dafdcd7a5624685",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-other-ranges": {
+    "h": "a3876646a778c10a7739b3c2d4b75ee22678f0f610efef0f833bcaee06cc43ed",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-hamun-lakes": {
+    "h": "de5f965f1f70db25fc444053b6f6ab806f378643be21a25b2b11a3425ee959c5",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/registan-and-margo": {
+    "h": "d76a74aab2bfa114cbb521710e3e41309d14d8f772ca972d2bb85de9febb79ea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kol-e-hashmat-khan": {
+    "h": "342d2a6a53d8bee12469dcf94a803fb6675b95549b4b838e0964aca8a79a6671",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/ab-i-estada": {
+    "h": "dc4bde7e446beabd6da6c54deba4a2c3c726f980bacc1f72d03ea823fe5c5376",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/snow-leopards-wakhan": {
+    "h": "f78a48502558aa6726333c53fa9b8ee20629a412579483e6601ffad52ea13941",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/marco-polo-sheep": {
+    "h": "5f69d0f73c611a97b92fafa3230921e9f827d744f56093c0562f6a2ca9546a3a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/bactrian-deer-darqad": {
+    "h": "dcdb726fee697b425ff0e4cf8f8272f075c2f65701dd9244b54ddafef3458070",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/wakhan-corridor": {
+    "h": "3627ebd79b89a1a5f979fb763ae6b8ae9bc63883fa296d245fdf657e097d636f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/the-wakhi": {
+    "h": "bf8c5e45a41fb01f8821638ca5a86bf025f95c169344deb68588d4e9974d829b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/wakhan-national-park": {
+    "h": "8f0e00362dc62b437add391d7511e4acd06adc8765e99e2deff895ff6b2ad9fe",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/hindu-kush-seismic-zone": {
+    "h": "d2684e541cf04fae004966384f74e7decf5a8275abe382ce7400c402ad6a7325",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/earthquakes-khost-herat": {
+    "h": "7c40de7d3825d6ea72f4e8f46fc375191f1c45b4f58ea7588440973f163fc8be",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/climate-and-glaciers": {
+    "h": "1934dd2583edae43ed154601e34a99cb291baabea9609984efff61e12ff98482",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-lapis-trade": {
+    "h": "825c32da56eea6d247d270fd75047bd9d44d3205a1bcb5829cc31329593ac701",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/hajigak-iron": {
+    "h": "ac0000e3db404a21aefdbcfd6bbbfa21eedf124b7e5480891b0996b2f0d4dc43",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/the-bazaars": {
+    "h": "8217eae0487f0f0e3779551c7781319e0f284dddfe13d361f9a89489660cbb52",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/hawala": {
+    "h": "26e1efebb59d2ee6973b5ce5bf7175aa2ad0c00e337f243c8436005f2b616138",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-afghani": {
+    "h": "e49a8fa4be146267dbd1b64738cdfb700103819e2acd6d1ac588b4a8c724806c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/raisin-houses": {
+    "h": "efa432591fa4e5cd999bdc43a60086a5981500c21abb4ba2a5ad9fa295f2b3aa",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/the-carpet-trade": {
+    "h": "34e17f9904c1f74c03315ce5766af4f48204fb0a34ce8c6a57fb02d77729e5ea",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/silk-road-entrepots": {
+    "h": "7130dc3077086a21de5e743e75b0046864fab0eacebd8fe9cd867388f5e2ad9c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-saffron-trade": {
+    "h": "74c1631425f5d0f9d3ab20150cbbf5830bf60151f38e08a329d589fbb120de91",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/kapisa-wine": {
+    "h": "f35b0f833635ddcc03769ff424501e0db4f5da6a7d3cd00fcc761a0fb4f3dcf3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/tagab-bedana": {
+    "h": "9fab441841d6a5da4be6e421d10daff62adf1ef045d510b3575d796aa264144e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/freshta-kohistani": {
+    "h": "9a84d1bcc88f569b637b0308c1061ad00b7e3e942085638efd490d8f3aa9702d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/xuanzang-in-kapisa": {
+    "h": "035b7c4e2269a358bae408eaebe404fa24d08b52040e165851e153d6043f59af",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/sher-khan-bandar-bridge": {
+    "h": "c8640502f9b88372784c567c181158199118ea72fb5140c613c14ad01f788eba",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/spinzar-cotton": {
+    "h": "b5f426ec2a6482e51b1028d84f383e0ee1c81b127c231f128640a42de1d5b9f9",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kunduz-hoard": {
+    "h": "a9230b94b714b9564de551d5a456a740da823b327a21310689424305cfb3a26d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/drapsaka-to-qataghan": {
+    "h": "138521f1ff92631c6b54248ce0e4243d3bff6247a738d35656a3684fe905231c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/ashoka-aramaic-laghman": {
+    "h": "90250ea333122879696645499f1341fdc7e9ed65299e8f4a55c8587b22adafcd",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/lampaka-kingdom": {
+    "h": "6d8333543f109e2293d13b34d203666ea007b8cdc59d71f8593d56fd0da0763f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/laghman-pegmatites": {
+    "h": "976e47282d16f25968146c961c248943aabcf3e46259d62d42e8835bf91b90a6",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/gardez-fortress": {
+    "h": "755f4971a14ed8762757234d3fa2c55a677a380640a4bd626e632096c048e31e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/gardezi-historian": {
+    "h": "6cd4ac0ed99a8d358845a9863e9121572f59d0e26e42c6a75759868c0b0b1f93",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/gardez-ganesha": {
+    "h": "4d2a8e33df7389c1c65bf1bd99f17adfed7f4bd0ca241cb5abc63ef5925dd570",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/paktia-german-years": {
+    "h": "fa2b88a465f69d69337e6b9805d710583ca78738dc14b61abb682928ba89b645",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/paktika-herodotus": {
+    "h": "545df7d82ca41bab3a7417432d71aeda6d533fbea9e2cce0253e2580c998961e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/paktika-province-birth": {
+    "h": "ec33e937e321bb9d6208953e46a1836d8c85063bfe0e5200c4376b5078ea485b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/paktika-earthquake": {
+    "h": "f7541e4e182f054f720e3dd66a393bc602e4053e3506277a287f94d31768105c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/pech-pegmatites": {
+    "h": "05962efb27bd7ca354fa05b910a6bae200665f3a326f5a93e7d8d273c734f9df",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kunar-river": {
+    "h": "ae05cdaa7743853e20554faf9df579c211141761cab064c3a006a05d972c70ce",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/khost-rebellion-1924": {
+    "h": "2f3c11363013c287d9301367db3759ae2ab3052a54c64b5ff5318ee8c6160a54",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/two-capitals": {
+    "h": "93cfc970851a290a3e9cb8b5db27118c8d408c27e3e538cc5a8da34a4703a044",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/surkh-kotal": {
+    "h": "b0f42a80d989e2bf24c0e49f32fe837bcf19cb4bb9bff847186d73133fba6fdb",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/baghlan-sugar": {
+    "h": "8c0c74242bfe9bb043ee7ea9f22217d4a917a72f0157167042c94565aa368c99",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/andarab-silver": {
+    "h": "9fc0040d03007bd3857fe33a639fa86adb2dbe8593a8f0046c78dd6b3cbf5bf9",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/panjshir-silver": {
+    "h": "b82f80e8d683d79662a7b58e13297bbdd0d7990d7461c78f1240d84d6e905f88",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/khawak-pass": {
+    "h": "9c473e41022c1aa4ba4d63818ff7ae0bfa51cba8c0a6c7e6aad81e9e2fd714a2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/panjshir-1982": {
+    "h": "c9984a2aa9d9de7b88000c92f315b1a8a6c1a477656029cb701ddec7172a9e30",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/panjshir-province": {
+    "h": "1346ade534e7b886cc05d37f01c355461308d359d066dd906e47b8bd62a5239b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/deh-rawood-rivers": {
+    "h": "1afb683fca78f72c9aad54eed1002dd7c974bca5b2e76388c560eda099270c28",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/uruzgan-almonds": {
+    "h": "584bc014a9b8d9afc3074866a61effcde71f188c2a5aae530651f0f86ed71f9e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/uruzgan-split": {
+    "h": "ea62436f96d84a013571798da1d83ea369c3ac392ebbc777d09b029ec6eab8d4",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/gizab-district": {
+    "h": "d5119ebce9bbe94dbb5462d71b4ec90b5e90eb636516817e08ae136b63715a32",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/tarnak-river": {
+    "h": "3c93570a71d0129a759939c58095f21620fd58595c2d9cce58c868b7fbd37de8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/zabul-karez": {
+    "h": "319247ff851478983c71a732f51599f7320cc1c99ea857512f402c030558ec32",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/zabul-orchards": {
+    "h": "c3aec32209016a865c2c278d820d5a426e2190ee367f80dc7574f1d691f9c565",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kuchi-route-zabul": {
+    "h": "17f1e31caeda44ee2f43e75b038d10e10c3271db20618f6c0af7df0465b48ff2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kajaki-third-turbine": {
+    "h": "27a196b02e761e1103221bfc5a2f4b7e29c282d87293e6c9838b6a959c8ef86a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/peace-march": {
+    "h": "3bfe0502a8625c33982445bbfad4bbf10fbcd4936db4568c52c82409ef400326",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/haetumant-river": {
+    "h": "b1bda3dee6017f06d5660fd9eaef22e145b5e5b8ed0c48482f7d0993978ffdcc",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/charkh-avesta": {
+    "h": "1ae918906f3d2c99818b77be73205572671703bfc517f7e0f30eb3003c5a6251",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/kafir-kot": {
+    "h": "ad245502e2c2728aa06bc19e85606fd0de060e324b4e9f14166ef0a0101d7760",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/logar-river": {
+    "h": "ff907f498efd393f1a06c308b5387fd2222b9c74d5d80f134270d2d53fb07afc",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/logar-onions": {
+    "h": "4034449078d9d46912718d1e8747d88a9e578463fe88c4dfe47632bc1905f1e9",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/jalrez-apples": {
+    "h": "239f30473189663818efa2efe35797f51b2ee168dbc6002648dfc2eee86d146e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/kabul-river-source": {
+    "h": "7db84cc928eedb83b471b9a4eaf81d067f24a00c18aca27fddc9b529b8c5508f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/maidan-shahr": {
+    "h": "8e08a7fc65685ed643ee794ec797b122ba1540450f105b4bf826cfa080eeeedf",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/behsud-wool": {
+    "h": "5729e83faefdd1e4c71712f176383e39ce685de14e64c6d7c99bb8ec8819c565",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/farah-phrada": {
+    "h": "4134b81896cae5c740215192f0d4ebb50c9091347514fb1ae0df7e6cae84357b",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/farah-rud": {
+    "h": "5c8e6943f336db6d543b9895eb4cf815bf158970e24e4f371474770afaa07347",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/farahi-poet": {
+    "h": "ee953a7ec77cda6c9adae52f0d26caa7b056623baabf3e792cb91c94398d686b",
+    "m": "2026-11-30"
+  },
+  "/about-afghanistan/story/guzgan-farighunids": {
+    "h": "7031580848f65cc505480982279b8427ea9333d5aca00456f7fb6a3c45cca0a3",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/sheberghan-gas": {
+    "h": "92ba14fdbd5949edf5c9787b5d286203c5a7067d5be7700c5c0fe55531a20a85",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/yemshi-tepe": {
+    "h": "b33264195a74e21f887602c557e91d892b3fffa64fa511f76c7fe01e23350ee2",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/aqcha-merchants": {
+    "h": "52da99892e798719ccf03c0d41b25458ee313985e946368951663a751c518325",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/takht-e-rostam": {
+    "h": "245aae22ee73f53c4310140b259445c15786fc35cd75ed9922b662e56909f88e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/aybak-caravan-town": {
+    "h": "89a51346a17dad6ef4b0ac691fe9fa0717acff32685f78faf85589b6b9d17dfa",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/sar-e-pol-oil-1938": {
+    "h": "64275bd87b7a4a36e826164b8dca31467c28f3db6fae31836dff98e16f34af9e",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/nili-capital": {
+    "h": "62df48ebf4da48826514e9d5211a6cc92e6c75fa867d504749600cd453bc280d",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/land/upper-helmand-daykundi": {
+    "h": "0d6fcc786c1591cd9f984ed8797d72222ab957975d97f48b46e5f625bc8584ec",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/the-national-museum": {
+    "h": "c7288bdbce7126d70cade4e9b91809a2bc7c18cf30b077f3b636400f13696201",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/division-five-to-world-cup": {
+    "h": "36fa4a5f3ba2d267d3bd91b0df02ad9cb6fddaea8f876653647d415b9a76b1ec",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-day-eight-million-voted": {
+    "h": "a29682a170bf02ad09d84d859a04ebde0e1468a3f99a27b5923d01cba0cebb0a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/one-in-six": {
+    "h": "224e586425effc4ceea457be228d04b4c5cc05c0091b11ecec985d63647545e8",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/peshawar-second-kabul": {
+    "h": "af567661a05be48805f3a96436533feee9b857b4e32d047298ae634e06e4b2b7",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/hamburg-kabul-of-europe": {
+    "h": "82443052ec6d0630888e80a452e875c178f2c836da198cad49ad01f578d4961c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/fremont-little-kabul": {
+    "h": "077687891fb2a10beb9faca32ce49f3f314287a603ac35f75f7578e0f52163fc",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/places/far-harbours-canada-australia": {
+    "h": "765dc69e9b84662f7870e12b810ee804fefea58d5e59c366b240efd4c60d1287",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/rahimi-and-hashimi": {
+    "h": "b5f13c5a0d6cefff8cda1f6eeb269406921eafed8f2f987883eb82b4108b8024",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/hands/the-helmand-restaurants": {
+    "h": "6d655c1b1b65785f11b639877860c312bc19348fedfb722ef65e124362fde8ac",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-kite-runner": {
+    "h": "7adbd85704e54983ebba8ad86d33fd7129c958901c0cff3d053bafc53e7af7fe",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/the-breadwinner": {
+    "h": "b74e08dae747aa5de18a5a9be8b5ee489ea4ce5ade1425197365b266c328ed88",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/kiplings-kafiristan": {
+    "h": "dfb87fd1fae8255727e654b8188c8506951fd5291055856f310f9dfeb8f7375f",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/story/micheners-caravans": {
+    "h": "1e73a5a19228e28aa1f398983edb5bf1a3bf8fd55f66907cd8f45892eba83c7a",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/three-pilgrims": {
+    "h": "64bfe941e162ddad3443ad3f78e7bf8540fea2e8919f63df376137e74fe56882",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/ibn-battuta-and-marco-polo": {
+    "h": "98044731e0581f72871b96632fdb801cd90d3eb41781e74984bbf4f1b16cb815",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/robert-byron": {
+    "h": "a9bb42f5d444c4fbeee53c2bf0b1455e75f1e5e9e298a0dffb22ec508f416d8c",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/maillart-and-schwarzenbach": {
+    "h": "44816507da60dc1be855234dbf30866cc5bdbf855ef0f08b50f7f798ceb8fc11",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/newby-and-thesiger": {
+    "h": "d2b2b4e89b41266076ca14cf016a8725f41b380479e0780ca4df24253be90ded",
+    "m": "2026-12-01"
+  },
+  "/about-afghanistan/people/rory-stewart": {
+    "h": "48e82ca753f7dd1769763bfb760e0fc618294d522ab7427b356b113fb4caba49",
+    "m": "2026-12-01"
+  }
+}

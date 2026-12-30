@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raah.dpdns.org/sitemap.xml

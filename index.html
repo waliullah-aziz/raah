@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo-180.png" />
+    <!-- Self-hosted fonts (PERF-1): Sora latin is one variable file
+         covering the two most-used weights (700 headings, 800 brand);
+         it is preloaded for every visitor. Vazirmatn arabic (the RTL
+         body/display face) is preloaded below, but only when the
+         visitor's stored language is Dari or Pashto, so English first
+         loads never pay for a font they never render. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/sora-latin.woff2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAAH — Afghanistan Bus Ticket Booking</title>
+    <meta name="description" content="RAAH is Afghanistan's bus ticket booking platform. Search intercity routes, choose your seat, book online and pay cash at the company office." />
+    <meta property="og:title" content="RAAH — Book Bus Tickets Across Afghanistan" />
+    <meta property="og:description" content="Search intercity bus routes across Afghanistan, choose your seat, and book in minutes. Pay cash at the company office." />
+    <meta property="og:image" content="https://raah.dpdns.org/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0E13" />
+    <meta property="og:site_name" content="RAAH" />
+    <meta name="google-site-verification" content="D1DiZea6oOx-iuM-W9AUiGhcRYzKcRr0YGmdbp8M7wc" />
+    <meta name="google-site-verification" content="PcNiiSlnNJpJTvAGKB4lGwgW5FnBxL77c2hquez6p1g" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "RAAH",
+            "url": "https://raah.dpdns.org/",
+            "logo": "https://raah.dpdns.org/logo-512.png",
+            "description": "RAAH is Afghanistan's bus ticket booking platform. Search intercity routes, choose your seat, book online and pay cash at the company office."
+          },
+          {
+            "@type": "WebSite",
+            "name": "RAAH",
+            "url": "https://raah.dpdns.org/"
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://rmsygifqxpsnhafpgyba.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://rmsygifqxpsnhafpgyba.supabase.co" />
+    <script>
+      // Set the theme before first paint so the loading screen opens in the
+      // user's own mode (no dark flash for light-mode users, or vice versa).
+      try {
+        var t = localStorage.getItem('raah-theme');
+        if (t !== 'light' && t !== 'dark') t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+        // Preload the RTL font only for Dari/Pashto visitors, before
+        // the stylesheet is parsed (this script runs in <head>).
+        var lang = localStorage.getItem('raah-lang');
+        if (lang !== 'fa' && lang !== 'ps' && lang !== 'en') {
+          // First visit (TEN-1): mirror the app's detection so the font
+          // decision matches the language the app is about to open in.
+          var prefs = navigator.languages && navigator.languages.length
+            ? navigator.languages : [navigator.language];
+          for (var i = 0; i < prefs.length; i++) {
+            var p = (prefs[i] || '').toLowerCase().split(/[-;]/)[0].trim();
+            if (p === 'fa' || p === 'ps' || p === 'en') { lang = p; break; }
+          }
+        }
+        if (lang === 'fa' || lang === 'ps') {
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2';
+          l.crossOrigin = 'anonymous';
+          // The world («About Afghanistan») speaks Estedad in RTL
+          // (owner ruling 2026-11-28); booking keeps Vazirmatn.
+          l.href = location.pathname.indexOf('/about-afghanistan') === 0
+            ? '/fonts/estedad-arabic.woff2'
+            : '/fonts/vazirmatn-arabic.woff2';
+          document.head.appendChild(l);
+        }
+        // Language + direction before first paint (world-order pass):
+        // the app used to set these in a React effect, so a Dari or
+        // Pashto page first painted in English LTR and flipped — the
+        // "English + Loading…" cold start the user-eye audit caught
+        // (S8-4/S3-2). The resolved language is also stashed for the
+        // boot-skeleton script below.
+        if (lang === 'fa' || lang === 'ps' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+          window.__raahLang = lang;
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #0B0E13; }
+      html[data-theme="light"] { background: #F5F6F8; }
+      .boot {
+        min-height: 100dvh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 22px;
+        font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        color: #F2F5F9;
+      }
+      html[data-theme="light"] .boot { color: #16181D; }
+      .boot .mark { font-family: 'Sora', -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: 0.38em; text-indent: 0.38em; }
+      .boot .ring {
+        width: 38px; height: 38px; border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.14); border-top-color: #2E7CF6;
+        animation: bootspin 0.9s linear infinite;
+      }
+      html[data-theme="light"] .boot .ring { border-color: #D9DCE2; border-top-color: #0B63E5; }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+      /* The boot screen obeys reduced motion too — a static ring still
+         reads as "loading" next to the wordmark. */
+      @media (prefers-reduced-motion: reduce) {
+        .boot .ring { animation: none; }
+      }
+      /* The world boot skeleton (world-order pass, S7-2/S3-2): on
+         /about-afghanistan paths the RAAH spinner boot is swapped
+         (by the script below, before first paint) for the world's
+         own static frame — header bar, nav strip, title block and a
+         hero frame at the hero's aspect — so a world page opens on
+         its own skeleton in the visitor's language and direction,
+         and content lands without layout shift. Calm by design:
+         no animation, no words but the world's name. */
+      .wboot { min-height: 100dvh; background: #0B0E13; }
+      html[data-theme="light"] .wboot { background: #F5F6F8; }
+      .wboot-bar {
+        height: 56px; display: flex; align-items: center; gap: 10px;
+        padding: 0 16px; background: #10141B;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      html[data-theme="light"] .wboot-bar { background: #FFFFFF; border-bottom-color: #D9DCE2; }
+      .wboot-seal { width: 32px; height: 32px; border-radius: 50%; background: #2E7CF6; opacity: 0.55; flex: none; }
+      .wboot-name {
+        font-family: 'Vazirmatn', -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px; font-weight: 700; color: #F2F5F9;
+      }
+      html[data-theme="light"] .wboot-name { color: #16181D; }
+      .wboot-nav { height: 41px; background: #10141B; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      html[data-theme="light"] .wboot-nav { background: #FFFFFF; border-bottom-color: #D9DCE2; }
+      .wboot-main { max-width: 1152px; margin: 0 auto; padding: 40px 16px 0; }
+      .wboot-title { height: 36px; width: min(448px, 66%); border-radius: 8px; background: #171C26; }
+      html[data-theme="light"] .wboot-title { background: #E4E7EC; }
+      .wboot-line { height: 16px; width: min(320px, 50%); border-radius: 4px; background: #171C26; margin-top: 16px; }
+      html[data-theme="light"] .wboot-line { background: #E4E7EC; }
+      .wboot-hero { aspect-ratio: 16/9; border-radius: 24px; background: #171C26; margin-top: 32px; }
+      html[data-theme="light"] .wboot-hero { background: #E4E7EC; }
+      @media (min-width: 640px) { .wboot-hero { aspect-ratio: 21/9; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" id="raah-boot" aria-label="Loading RAAH">
+        <div class="mark">RAAH</div>
+        <div class="ring"></div>
+      </div>
+      <div class="wboot" id="world-boot" hidden aria-hidden="true">
+        <div class="wboot-bar">
+          <span class="wboot-seal"></span>
+          <span class="wboot-name" id="world-boot-name">About Afghanistan</span>
+        </div>
+        <div class="wboot-nav"></div>
+        <div class="wboot-main">
+          <div class="wboot-title"></div>
+          <div class="wboot-line"></div>
+          <div class="wboot-hero"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // World paths open on the world's skeleton, not the RAAH
+      // spinner (S7-2): swap before first paint, with the world's
+      // name in the visitor's stored language.
+      try {
+        if (window.location.pathname.indexOf('/about-afghanistan') === 0) {
+          var rb = document.getElementById('raah-boot');
+          var wb = document.getElementById('world-boot');
+          if (rb && wb) {
+            rb.hidden = true;
+            wb.hidden = false;
+            var names = { en: 'About Afghanistan', fa: 'درباره افغانستان', ps: 'د افغانستان په اړه' };
+            var n = document.getElementById('world-boot-name');
+            var lg = window.__raahLang || localStorage.getItem('raah-lang');
+            if (n && names[lg]) n.textContent = names[lg];
+          }
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
